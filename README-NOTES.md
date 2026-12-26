@@ -1,5 +1,7 @@
 # 笔记同步说明（GitHub 是后台）
 
+> 博客已迁至 [Sorwcyra/sorwcyra.github.io](https://github.com/Sorwcyra/sorwcyra.github.io)。请在新仓库更新文章和笔记。此仓库仅保留旧版 `/blog/` 链接的跳转及原有资源。
+
 博客文章分两类：
 
 | 类型 | 源文件（唯一真源） | 生成物 | 网址 |
