@@ -84,35 +84,35 @@ pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 
 对于一个网站，存储数据是一项基本功能，这里我们采用一个免费且功能强大的软件：MySQL存储数据。MySQL下载地址为：[https://dev.mysql.com/downloads/installer/](https://dev.mysql.com/downloads/installer/)，下载后，双击：
 
-![](/blog/notes-assets/flask-full-course/1759892237481-c9b49ac3-0de5-4031-9615-bae849b43243.png)
+![](/notes-assets/flask-full-course/1759892237481-c9b49ac3-0de5-4031-9615-bae849b43243.png)
 
 这一步选择`Server Only`即可。然后点击Next，并点击Execute：
 
-![](/blog/notes-assets/flask-full-course/1759892342777-b03f320f-cceb-4962-a05c-e85a2bba9b19.png)
+![](/notes-assets/flask-full-course/1759892342777-b03f320f-cceb-4962-a05c-e85a2bba9b19.png)
 
 点击Next：
 
-![](/blog/notes-assets/flask-full-course/1759892390978-b0abac5a-6867-43f3-a14c-dd15d66dcb5b.png)
+![](/notes-assets/flask-full-course/1759892390978-b0abac5a-6867-43f3-a14c-dd15d66dcb5b.png)
 
 点击Next：
 
-![](/blog/notes-assets/flask-full-course/1759892424512-de9dc865-c405-4ddc-bff5-e8ba9303d17f.png)
+![](/notes-assets/flask-full-course/1759892424512-de9dc865-c405-4ddc-bff5-e8ba9303d17f.png)
 
 使用默认的配置即可，依然点击Next：
 
-![](/blog/notes-assets/flask-full-course/1759892463282-93843507-ab56-47f4-9612-a498a1272075.png)
+![](/notes-assets/flask-full-course/1759892463282-93843507-ab56-47f4-9612-a498a1272075.png)
 
 选择加强的加密方式。
 
-![](/blog/notes-assets/flask-full-course/1759892572266-b79765b7-0e97-463b-ad63-3a7d01fbaf94.png)
+![](/notes-assets/flask-full-course/1759892572266-b79765b7-0e97-463b-ad63-3a7d01fbaf94.png)
 
 设置root用户的密码，这里由于不是真正的服务器，所以建议不要用过于复杂的密码。
 
-![](/blog/notes-assets/flask-full-course/1759892605675-10288fa6-3eb8-42cd-887d-821426821695.png)
+![](/notes-assets/flask-full-course/1759892605675-10288fa6-3eb8-42cd-887d-821426821695.png)
 
 保持默认设置即可，这样会将MySQL注册为Windows的服务，并且在电脑启动时会自动启动MySQL服务。
 
-![](/blog/notes-assets/flask-full-course/1759892641702-ac786d7c-7a74-41c4-8cfd-6f4674002dd2.png)
+![](/notes-assets/flask-full-course/1759892641702-ac786d7c-7a74-41c4-8cfd-6f4674002dd2.png)
 
 选择获取所有权限，然后点击Next，会有一个验证的过程，验证完成后，点击Execute，等待安装完成即可。
 
@@ -120,11 +120,11 @@ pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 
 MySQL是一个服务（Service），安装好MySQL后，还需要一个客户端软件与其进行连接才能操作MySQL。Navicat Premium Lite是一款免费的数据库连接工具，功能也非常强大，首先在：[https://www.navicat.com.cn/download/navicat-premium-lite](https://www.navicat.com.cn/download/navicat-premium-lite)，下载最新版后，双击安装程序，设置好安装路径后即可。在安装完后点击左上角的连接：
 
-![](/blog/notes-assets/flask-full-course/1759892770248-e56208ec-76b1-470f-adb3-bacf492324af.png)
+![](/notes-assets/flask-full-course/1759892770248-e56208ec-76b1-470f-adb3-bacf492324af.png)
 
 选择MySQL，然后点击下一步。
 
-![](/blog/notes-assets/flask-full-course/1759892855423-92113027-afbb-4d39-ac68-b44c626ba9a4.png)
+![](/notes-assets/flask-full-course/1759892855423-92113027-afbb-4d39-ac68-b44c626ba9a4.png)
 
 设置连接名称，以及在安装MySQL时设置的密码。点击确定即可连接成功（连接失败大概率就是密码错了。）
 
@@ -155,7 +155,7 @@ Flask能如此流行的原因，可以分为以下几点：
 
 打开Pycharm，然后点击左上角创建项目，然后在创建新项目窗口左侧选择项目类型为：Flask，并设置好项目路径，项目Python解释器路径：
 
-![](/blog/notes-assets/flask-full-course/1760943897466-aeb30e44-d316-43ae-adfa-2df9253306d5.png)
+![](/notes-assets/flask-full-course/1760943897466-aeb30e44-d316-43ae-adfa-2df9253306d5.png)
 
 ##### 代码介绍
 
@@ -186,13 +186,13 @@ if __name__ == '__main__':
 
 在开发Flask项目时，开启debug模式后，如果代码发生修改，我们只要按`Ctrl+S`，Flask就会重新加载项目，而不需要关闭再打开项目，并且如果项目运行过程中出现的bug，也会将错误信息显示在浏览器或PyCharm控制台，方便我们查看。在PyCharm中可以编辑项目配置，勾选DEBUG，即可开启debug模式。
 
-![](/blog/notes-assets/flask-full-course/1760947862435-331f45d4-28fa-48c7-91d0-6ae783a94180.png)
+![](/notes-assets/flask-full-course/1760947862435-331f45d4-28fa-48c7-91d0-6ae783a94180.png)
 
 ##### 设置Host和Port
 
 Host代表的是主机，Port代表的是端口号。先拿一个实际例子来简单解释一下Host和Port。比如百度首页网址为https://www.baidu.com:443，其中冒号前面的www.baidu.com即为Host，冒号后面的443即为Port，而百度首页网址用的是https协议，因为https协议默认监听的是443端口，所以我们生活中在访问百度首页网址的时候，即使没有写明443端口，浏览器也会请求百度服务器的443端口，即通过https://www.baidu.com也可以访问到百度首页。我们在自己电脑上运行完Flask项目后，就可以看到控制台输出Running on http://127.0.0.1:5000，这里host使用的是127.0.0.1，代表只有本机可以访问，而port是5000，代表以后访问要通过5000端口访问。在Pycharm中可以通过以下方式修改Host和Port。
 
-![](/blog/notes-assets/flask-full-course/1760949089544-0bb9f67c-d796-4685-90dc-2a3391edc1d5.png)
+![](/notes-assets/flask-full-course/1760949089544-0bb9f67c-d796-4685-90dc-2a3391edc1d5.png)
 
 ##### 修改其他配置
 

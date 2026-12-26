@@ -53,8 +53,8 @@ docker ps
 
 使用 Robo 3T 或其他 MongoDB 客户端连接：
 
-![](/blog/notes-assets/mongodb-docker/file-20260519130840799.png)
-![](/blog/notes-assets/mongodb-docker/file-20260519130849455.png)
+![](/notes-assets/mongodb-docker/file-20260519130840799.png)
+![](/notes-assets/mongodb-docker/file-20260519130849455.png)
 
 - **主机：** 宿主机 IP
 - **端口：** 27017

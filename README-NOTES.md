@@ -4,8 +4,8 @@
 
 | 类型 | 源文件（唯一真源） | 生成物 | 网址 |
 | --- | --- | --- | --- |
-| 文章 | `src/posts/*.md` | 直接发布 | `/blog/posts/<slug>/` |
-| 笔记 | `notes-src/<slug>.md`（在本仓库里） | `src/notes/*.md` | `/blog/notes/<slug>/` |
+| 文章 | `src/posts/*.md` | 直接发布 | `/posts/<slug>/` |
+| 笔记 | `notes-src/<slug>.md`（在本仓库里） | `src/notes/*.md` | `/notes/<slug>/` |
 
 `notes-src/` 是笔记的**后台源**，存在 GitHub 仓库里，不依赖本机任何 Obsidian 目录。以前电脑 BitLocker 锁盘导致本地笔记丢失，现在改成本仓库即后台；只要仓库在，内容就在。
 
@@ -32,7 +32,7 @@ npm run notes          # 同步但不提交
 npm run notes:check    # 只打印清单，不写文件
 ```
 
-本地预览：`npm run dev`，打开 http://127.0.0.1:4321/blog/
+本地预览：`npm run dev`，打开 http://127.0.0.1:4321/
 
 ---
 
@@ -99,6 +99,6 @@ blog/
 ├── src/notes/*.md             # 生成物（别手改）
 ├── public/notes-assets/       # 笔记图片（生成物）
 └── src/pages/notes/
-    ├── index.astro            # /blog/notes/ 列表页
+    ├── index.astro            # /notes/ 列表页
     └── [slug].astro           # 单篇笔记页
 ```

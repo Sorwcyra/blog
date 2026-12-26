@@ -23,7 +23,7 @@ Docker 从 17.03 版本之后分为 **CE**（Community Edition: 社区版）和 
 
 官网地址：<https://www.docker.com>
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045295.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045295.png)
 
 Docker 通俗的讲，是**服务器中高性能的虚拟机**，可以将一台物理机器互相之间隔离，互不影响。
 
@@ -34,13 +34,13 @@ Docker 通俗的讲，是**服务器中高性能的虚拟机**，可以将一台
 - 容器化的应用程序，可以在任何 Linux 环境中始终如一的运行
 - 容器化的应用程序具备隔离性，多团队可以共享同一 Linux 系统资源
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045294-1.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045294-1.png)
 
 ### 3. 容器与虚拟机比较
 
 容器是在操作系统层面上实现虚拟化，直接复用本地主机的操作系统，而传统虚拟机则是在硬件层面实现。
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045294.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045294.png)
 
 | 特性 | 容器 | 虚拟机 |
 |------|------|--------|
@@ -58,42 +58,42 @@ Docker 通俗的讲，是**服务器中高性能的虚拟机**，可以将一台
 
 ### 4. Docker 基本概念
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045293.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045293.png)
 
 - **宿主机：** 安装 Docker 守护进程的 Linux 服务器，称之为宿主机
 - **镜像（Image）：** Docker 镜像相当于一个 root 文件系统，比如官方镜像 `ubuntu:16.04` 就包含了完整的一套 Ubuntu 16.04 最小系统的 root 文件系统
 - **容器（Container）：** 镜像运行之后的实体，镜像和容器的关系，就像是面向对象程序设计中的类和对象一样，镜像是静态的定义，容器是镜像运行时的实体。容器可以被创建、启动、停止、删除、暂停等
 - **仓库（Repository）：** 仓库可看成一个代码控制中心，用来保存镜像
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045292.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045292.png)
 
 ### 5. Docker 安装与启动
 
 安装之前进行虚拟机网卡配置：
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045291-1.png)
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045291.png)
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045289.png)
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045288.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045291-1.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045291.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045289.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045288.png)
 
 如果打开 Docker 提示：
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045281.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045281.png)
 
 开发人员可以在 Windows 计算机上同时访问 Windows 和 Linux 的强大功能。借助适用于 Linux 的 Windows 子系统（WSL），开发人员可以安装 Linux 分发版（如 Ubuntu、OpenSUSE、Kali、Debian、Arch Linux 等），并在 Windows 上直接使用 Linux 应用程序、实用工具和 Bash 命令行工具。
 
 安装：
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045287.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045287.png)
 
 安装成功验证：
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045286.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045286.png)
 
 配置镜像加速器：
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045285.png)
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045284.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045285.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045284.png)
 
 ```json
 {
@@ -154,7 +154,7 @@ Docker 通俗的讲，是**服务器中高性能的虚拟机**，可以将一台
 docker images
 ```
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045283.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045283.png)
 
 镜像存储在 Docker 宿主机的 `/var/lib/docker` 目录下。
 
@@ -166,7 +166,7 @@ docker images
 docker search 镜像名称
 ```
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045282.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045282.png)
 
 ##### 6.1.3 拉取镜像
 
@@ -224,7 +224,7 @@ docker ps -f status=exited
 
 ##### 6.2.2 创建与启动容器
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045279.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045279.png)
 
 ```bash
 docker run 参数 镜像名称:镜像标签 /bin/bash
@@ -253,7 +253,7 @@ docker run -it --name 容器名称 镜像名称:标签 /bin/bash
 docker run -it --name mytomcat tomcat:latest /bin/bash
 ```
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045278.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045278.png)
 
 退出当前容器：
 
@@ -329,7 +329,7 @@ docker run -it --name=mytomcat2 tomcat:latest /bin/bash
 docker inspect 容器名称（或容器ID）
 ```
 
-![](/blog/notes-assets/docker-deploy-practice/file-20260519130045277.png)
+![](/notes-assets/docker-deploy-practice/file-20260519130045277.png)
 
 直接输出 IP 地址：
 

@@ -9,7 +9,7 @@ LangChain的核心组件主要涉及四个部分：Model  I/O、Chains、RAG�
 ### Model  I/O
 > 标准化大模型的输入和输出，包含提示模版，模型调用和格式化输出。
 
-![](/blog/notes-assets/langchain-core/file-20260519165615312.png)
+![](/notes-assets/langchain-core/file-20260519165615312.png)
 
 Format（格式化）：通过模板管理大模型的输入。将原始数据格式化成模型可以处理的形式，插入到一个模板中，然后送入模型进行处理。
 Predict（预测）：调用 LLM 接收输入，进行预测或生成回答。
@@ -20,7 +20,7 @@ Parse（解析）：规范化模型输出。比如将模型输出格式化为 JS
 #### 调用模型
 ##### 设置环境变量
 可以保存在系统环境变量，避免大模型明文写在代码中，通过os.getenv获取，或者创建.env文件读取也可以
-![](/blog/notes-assets/langchain-core/file-20260519170220674.png)
+![](/notes-assets/langchain-core/file-20260519170220674.png)
 ##### 测试代码
 ```python
 import os  
@@ -38,7 +38,7 @@ completion =  client.chat.completions.create(
   
 print(completion.choices[0].message.content)
 ```
-![](/blog/notes-assets/langchain-core/file-20260519170436031.png)
+![](/notes-assets/langchain-core/file-20260519170436031.png)
 ##### LangChain API调用模型
 通常通过聊天模型接口访问 LLM，该接口通常以消息列表作为输入并返回一条消息作为输出。
 输入：接受文本 PromptValue 或消息列表 BaseMessage，每条消息需指定角色（如 SystemMessage、HumanMessage、AIMessage）
@@ -63,7 +63,7 @@ resp = llm.invoke(messages)
 print(type(resp))  # <class 'langchain_core.messages.ai.AIMessage'>  
 print(resp.content)
 ```
-![](/blog/notes-assets/langchain-core/file-20260519171526089.png)
+![](/notes-assets/langchain-core/file-20260519171526089.png)
 ##### 模型初始化相关参数
 
 | 参数          | 说明                                |
@@ -122,7 +122,7 @@ messages = [
 for chunk in llm.stream(messages):  
     print(chunk.content,end="",flush="True")
 ```
-![](/blog/notes-assets/langchain-core/file-20260519173256400.png)
+![](/notes-assets/langchain-core/file-20260519173256400.png)
 ###### 批量调用
 将一组独立的请求批量发送给模型并行处理。batch 默认没有依赖底层 API 的原生批量接口，而是使用线程池并行执行多个 invoke()。所以它对 IO 密集型任务（如调用远程 LLM API）很有效。
 ```python
@@ -146,7 +146,7 @@ messages = [
 for chunk in llm.stream(messages):  
     print(chunk.content, end="", flush="True")
 ```
-![](/blog/notes-assets/langchain-core/file-20260519173420433.png)
+![](/notes-assets/langchain-core/file-20260519173420433.png)
 
 ###### 同步/异步调用
 同步代码
@@ -190,7 +190,7 @@ print(reps)
 end_time = time.time()  
 print(f"同步总耗时：{end_time-start_time}")
 ```
-![](/blog/notes-assets/langchain-core/file-20260519174732449.png)
+![](/notes-assets/langchain-core/file-20260519174732449.png)
 异步代码
 ```python
 import asyncio  
@@ -238,7 +238,7 @@ print(reps)
 end_time = time.time()  
 print(f"同步总耗时：{end_time-start_time}")
 ```
-![](/blog/notes-assets/langchain-core/file-20260519175136275.png)
+![](/notes-assets/langchain-core/file-20260519175136275.png)
 异步调用，允许程序在等待某些操作完成时继续执行其他任务，而不是阻塞等待。这在处理 I/O 操作（如网络请求、文件读写等）时特别有用，可以显著提高程序的效率和响应性。使用 asyncio.gather() 并行执行时，因为多个任务几乎同时开始，它们的执行时间将重叠。理想情况下，如果多个任务的执行时间相同，那么总执行时间应该接近最长的单个任务的执行时间。
 ##### 调用本地模型
 比如ollama，这里我用的是qwen2.5:3b
@@ -257,7 +257,7 @@ messages = [
 resp = ollama_llm.invoke(messages)  
 print(resp.content)
 ```
-![](/blog/notes-assets/langchain-core/file-20260519175747300.png)
+![](/notes-assets/langchain-core/file-20260519175747300.png)
 
 #### PromptTemplate
 ##### PromptTemplate
@@ -286,7 +286,7 @@ prompt_str = prompt.to_string()
 print(prompt_str, type(prompt_str))  
 ## hello world <class 'str'>
 ```
-![](/blog/notes-assets/langchain-core/file-20260519181020209.png)
+![](/notes-assets/langchain-core/file-20260519181020209.png)
 
 ##### ChatPromptTemplate
 
@@ -317,7 +317,7 @@ template = ChatPromptTemplate(
 prompt = template.format_messages(name="小智AI", thing="AI", user_input="行")  
 print(prompt)
 ```
-![](/blog/notes-assets/langchain-core/file-20260519181417155.png)
+![](/notes-assets/langchain-core/file-20260519181417155.png)
 调用：
 推荐使用 format_messages 方法或 invoke 方法调用。
 #### Output Parsers
@@ -355,7 +355,7 @@ print(resp)
 str_resp = StrOutputParser().invoke(resp)  
 print(str_resp)
 ```
-![](/blog/notes-assets/langchain-core/file-20260519182300323.png)
+![](/notes-assets/langchain-core/file-20260519182300323.png)
 
 ##### JsonOutputParser
 
@@ -393,7 +393,7 @@ resp = llm.invoke(messages)
 json_resp = json_parser.invoke(resp)  
 print(json_resp)  
 ```
-![](/blog/notes-assets/langchain-core/file-20260519182639641.png)
+![](/notes-assets/langchain-core/file-20260519182639641.png)
 #### Structured Outputs
 可以要求模型按照给定的模式格式提供其响应，这有助于确保输出可以被轻松解析并在后续处理中使用。LangChain 支持多种模式类型和强制结构化输出的方法。
 
@@ -447,7 +447,7 @@ result = chain.invoke({"topic": "猫"})
 print("\n=== 管道调用结果 ===")  
 print(result)
 ```
-![](/blog/notes-assets/langchain-core/file-20260521184119427.png)
+![](/notes-assets/langchain-core/file-20260521184119427.png)
 LangChain 表达式语言（LCEL，LangChain Expression Language）是一种从现有的Runnable 构建新的 Runnable 的声明式方法，用于声明、组合和执行各种组件（模型、提示、工具、函数等）。
 
 我们称使用 LCEL 创建的 Runnable 为“链”，“链”本身就是 Runnable。
@@ -489,7 +489,7 @@ chain = prompt_template | llm | parser
 resp = chain.invoke({"topic": "人工智能"})  
 print(resp)
 ```
-![](/blog/notes-assets/langchain-core/file-20260521184445210.png)
+![](/notes-assets/langchain-core/file-20260521184445210.png)
 #### RunnableParallel
 RunnableParallel 同时运行多个可运行对象，并为每个对象提供相同的输入。
 
@@ -525,7 +525,7 @@ map_chain = RunnableParallel(joke=joke_chain, poem=poem_chain)
 resp = map_chain.invoke({"topic": "人工智能"})  
 print(resp)
 ```
-![](/blog/notes-assets/langchain-core/file-20260521185238525.png)
+![](/notes-assets/langchain-core/file-20260521185238525.png)
 #### RunnableLambda
 RunnableLambda 将 Python 可调用函数转换为 Runnable，使得函数可以在同步或异步上下文中使用。
 ```python
@@ -545,7 +545,7 @@ chain = {
 result = chain.invoke("hello")  
 print(result)  # 29
 ```
-![](/blog/notes-assets/langchain-core/file-20260521185402197.png)
+![](/notes-assets/langchain-core/file-20260521185402197.png)
 #### RunnablePassthrough
 RunnablePassthrough 接收输入并将其原样输出。RunnablePassthrough 是 LangChain LCEL 体系中的“无操作节点”，用于在流水线中透传输入或保留上下文，也可以用于向输出中添加键。
 
@@ -561,7 +561,7 @@ chain = RunnableParallel(
 result = chain.invoke("hello world")  
 print(result)  # {'original': 'hello world', 'word_count': 11}
 ```
-![](/blog/notes-assets/langchain-core/file-20260521185448401.png)
+![](/notes-assets/langchain-core/file-20260521185448401.png)
 举例：使用 assign() 向输出中添加键
 ```python
 from langchain_core.runnables import RunnablePassthrough  
@@ -574,7 +574,7 @@ chain = {
 result = chain.invoke("hello")  
 print(result)
 ```
-![](/blog/notes-assets/langchain-core/file-20260521185528733.png)
+![](/notes-assets/langchain-core/file-20260521185528733.png)
 #### RunnableBranch
 RunnableBranch 使用 (条件，Runnable) 对列表和默认分支进行初始化。对输入进行操作时，选择第一个计算结果为 True 的条件，并在输入上运行相应的 Runnable。如果没有条件为 True，则在输入上运行默认分支。
 ```python
@@ -593,7 +593,7 @@ print(result)  # HELLO
 result = branch.invoke(None)  
 print(result)
 ```
-![](/blog/notes-assets/langchain-core/file-20260521185611121.png)
+![](/notes-assets/langchain-core/file-20260521185611121.png)
 #### RunnableWithFallbacks
 RunnableWithFallbacks 使得 Runnable 失败后可以回退到其他 Runnable。可以直接在Runnable 上使用 with_fallbacks 方法。
 ```python
@@ -614,12 +614,12 @@ chain_with_fallback = chain.with_fallbacks([RunnableLambda(lambda x: "sorry")])
 result = chain_with_fallback.invoke("1")  # 提示词模板中没有需要填充的变量，会报错  
 print(result)  
 ```
-![](/blog/notes-assets/langchain-core/file-20260521185815562.png)
+![](/notes-assets/langchain-core/file-20260521185815562.png)
 
 ### RAG
 >检索增强生成，检索外部数据，作为参考信息输入LLM辅助生成答案
 
-![](/blog/notes-assets/langchain-core/file-20260519165704922.png)
+![](/notes-assets/langchain-core/file-20260519165704922.png)
 Source：多种类型的数据源：视频、图片、文本、代码、文档等。
 Load：将多源异构数据统一加载为文档对象。
 Transform：对文档进行转换和处理，比如将文本切分为小块。
@@ -630,4 +630,4 @@ Retrieve：从文本库中检索相关的文本段落。
 ### Agents
 > Agent 自主规划执行步骤并使用工具来完成任务
 
-![](/blog/notes-assets/langchain-core/file-20260519170020904.png)
+![](/notes-assets/langchain-core/file-20260519170020904.png)

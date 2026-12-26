@@ -54,7 +54,7 @@ git clone https://github.com/langgenius/dify.git
 ## 或手动下载 ZIP 包后解压
 ## 下载地址：https://github.com/langgenius/dify/archive/refs/heads/main.zip
 ```
-![](/blog/notes-assets/dify-docker-deploy/file-20260519130936840.png)
+![](/notes-assets/dify-docker-deploy/file-20260519130936840.png)
 #### 2.2 进入 Docker 部署目录
 
 ```bash
@@ -79,8 +79,8 @@ cp .env.example .env
 | `NGINX_PORT` | Nginx 对外端口 | `80` |
 
 > **注意**：生产环境部署时务必修改所有默认密码，并生成唯一的 `SECRET_KEY`。
-![692](/blog/notes-assets/dify-docker-deploy/file-20260519130936843.png)
-![](/blog/notes-assets/dify-docker-deploy/file-20260519130936845.png)
+![692](/notes-assets/dify-docker-deploy/file-20260519130936843.png)
+![](/notes-assets/dify-docker-deploy/file-20260519130936845.png)
 #### 2.4 启动服务
 
 ```bash
@@ -93,10 +93,10 @@ docker compose logs -f
 ## 查看服务运行状态
 docker compose ps
 ```
-![](/blog/notes-assets/dify-docker-deploy/file-20260519130936861.png)
-![692](/blog/notes-assets/dify-docker-deploy/file-20260519130936863.png)
+![](/notes-assets/dify-docker-deploy/file-20260519130936861.png)
+![692](/notes-assets/dify-docker-deploy/file-20260519130936863.png)
 启动
-![](/blog/notes-assets/dify-docker-deploy/file-20260519130936865.png)
+![](/notes-assets/dify-docker-deploy/file-20260519130936865.png)
 #### 2.5 验证部署
 
 等待所有服务状态变为 `Up` 后，在浏览器访问：
@@ -161,7 +161,7 @@ http://localhost/install
 - **公司/组织名称**：可选
 
 提交后等待初始化完成。
-![](/blog/notes-assets/dify-docker-deploy/file-20260519130936866.png)
+![](/notes-assets/dify-docker-deploy/file-20260519130936866.png)
 #### 3.3 登录 Dify
 
 使用刚才设置的管理员账号登录：

@@ -6,7 +6,7 @@
 
 ### 部署步骤
 
-![](/blog/notes-assets/mysql-docker/file-20260519130912876.png)
+![](/notes-assets/mysql-docker/file-20260519130912876.png)
 
 #### 1. 搜索 MySQL 镜像
 

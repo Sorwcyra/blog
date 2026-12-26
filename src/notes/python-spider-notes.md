@@ -27,7 +27,7 @@ content = response.read().decode('utf-8')
 print(content)
 ```
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103445.png)
+![](/notes-assets/python-spider-notes/file-20260525121103445.png)
 
 > 如果不进行 decode 解码，就是二进制格式，看不懂
 
@@ -120,7 +120,7 @@ content = response.read().decode('utf-8')
 print(content)
 ```
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103444.png)
+![](/notes-assets/python-spider-notes/file-20260525121103444.png)
 
 > https 结果页，触发了反爬虫
 
@@ -140,7 +140,7 @@ https://www.baidu.com/s?&wd=%E5%91%A8%E6%9D%B0%E4%BC%A6
 2. 选择 Network（网络）
 3. 选择 Header（标头，拉到最下面）
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103443.png)
+![](/notes-assets/python-spider-notes/file-20260525121103443.png)
 
 #### 添加 UA 头（错误的尝试）
 
@@ -159,7 +159,7 @@ headers = {
 response = urllib.request.urlopen(url, headers)
 ```
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103441.png)
+![](/notes-assets/python-spider-notes/file-20260525121103441.png)
 
 #### 使用 Request 类（还是错的）
 
@@ -178,11 +178,11 @@ request = urllib.request.Request(url, headers)
 response = urllib.request.urlopen(request)
 ```
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103436.png)
+![](/notes-assets/python-spider-notes/file-20260525121103436.png)
 
 打开 Request 源码可以看到参数列表中间夹着一个 `data`，不能直接用位置传参：
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103434.png)
+![](/notes-assets/python-spider-notes/file-20260525121103434.png)
 
 > **要使用关键字传参**
 
@@ -230,8 +230,8 @@ content = response.read().decode('utf-8')
 print(content)
 ```
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103432.png)
-![](/blog/notes-assets/python-spider-notes/file-20260525121103430.png)
+![](/notes-assets/python-spider-notes/file-20260525121103432.png)
+![](/notes-assets/python-spider-notes/file-20260525121103430.png)
 
 #### 2. GET 请求 — 多参数编码 `urllib.parse.urlencode()`
 
@@ -262,7 +262,7 @@ content = response.read().decode('utf-8')
 print(content)
 ```
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103429.png)
+![](/notes-assets/python-spider-notes/file-20260525121103429.png)
 
 #### 3. POST 请求 — 表单数据 `urlencode() + encode()`
 
@@ -295,7 +295,7 @@ obj = json.loads(content)
 print(obj)
 ```
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103423.png)
+![](/notes-assets/python-spider-notes/file-20260525121103423.png)
 
 #### 4. POST 请求 — JSON 数据（百度 AI 翻译）
 
@@ -370,13 +370,13 @@ print(content.decode('utf-8'))
 
 ##### 浏览器抓包对比
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103415.png)
+![](/notes-assets/python-spider-notes/file-20260525121103415.png)
 
 ##### 运行结果
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103426.png)
-![](/blog/notes-assets/python-spider-notes/file-20260525121103421.png)
-![](/blog/notes-assets/python-spider-notes/file-20260525121103417.png)
+![](/notes-assets/python-spider-notes/file-20260525121103426.png)
+![](/notes-assets/python-spider-notes/file-20260525121103421.png)
+![](/notes-assets/python-spider-notes/file-20260525121103417.png)
 headers取确定性作用的是cookie
 ### AJAX的get请求
 
@@ -898,7 +898,7 @@ tree = etree.HTML(content)
 ## 获取想要的数据 xpath返回值是一个列表类型的数据  
 result = tree.xpath('//button[@id="chat-submit-button"]/text()') # [' 百度一下 ']print(result[0])
 ```
-![](/blog/notes-assets/python-spider-notes/file-20260525121103409.png)
+![](/notes-assets/python-spider-notes/file-20260525121103409.png)
 
 #### xpath_获取站长素材图片
 
@@ -988,7 +988,7 @@ if __name__ == '__main__':
         content = response.read().decode('utf8')  
         down_load(content)
 ```
-![](/blog/notes-assets/python-spider-notes/file-20260525121103411.png)
+![](/notes-assets/python-spider-notes/file-20260525121103411.png)
 ### JSONPath
 
 > 笔记来源：https://blog.csdn.net/obstinate_l/article/details/125294971
@@ -1190,7 +1190,7 @@ city_list = jsonpath.jsonpath(obj,'$..regionName')
 print(city_list)
 ```
 
-![](/blog/notes-assets/python-spider-notes/file-20260525121103407.png)
+![](/notes-assets/python-spider-notes/file-20260525121103407.png)
 
 ### BeautifulSoup
 #### 基本使用
@@ -2202,7 +2202,7 @@ eg: scrapy crawl baidu
 
 #### 爬取58同城
 目录
-![](/blog/notes-assets/python-spider-notes/file-20260525121103393.png)
+![](/notes-assets/python-spider-notes/file-20260525121103393.png)
 关键`tc.py`代码
 ```python
 import scrapy  
@@ -2271,7 +2271,7 @@ class CarSpider(scrapy.Spider):
 
 #### 爬取当当网
 目录
-![](/blog/notes-assets/python-spider-notes/file-20260525121103391.png)
+![](/notes-assets/python-spider-notes/file-20260525121103391.png)
 
 ```python
 import scrapy  

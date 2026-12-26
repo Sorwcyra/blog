@@ -5,7 +5,6 @@ import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
   site: 'https://sorwcyra.github.io',
-  base: '/blog',
   trailingSlash: 'ignore',
   markdown: {
     remarkPlugins: [remarkGfm, remarkMath],

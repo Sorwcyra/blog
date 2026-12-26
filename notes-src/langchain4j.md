@@ -9,7 +9,7 @@ LangChain4j 的目标是简化将大语言模型（LLM - Large Language Model）
 - 随后同时包含了 Python 版和 JavaScript（LangChain.js）版的 LangChain 也发布了
 - 2023年11月，Quarkus 发布了 LangChain4j 的 0.1 版本，2025年2月发布了 1.0-Beta1 版本，4月发布了 1.0-Beta3 版本
 
-![](/blog/notes-assets/langchain4j/1749732420764-f43eca10-3be0-49f6-8221-a80f4d2ab74c.png)
+![](/notes-assets/langchain4j/1749732420764-f43eca10-3be0-49f6-8221-a80f4d2ab74c.png)
 
 官网：[https://docs.langchain4j.dev](https://docs.langchain4j.dev/)
 
@@ -33,21 +33,21 @@ LangChain4j 的目标是简化将大语言模型（LLM - Large Language Model）
 
 方式一
 
-![](/blog/notes-assets/langchain4j/1778393344454-ff24cad4-5872-48f5-82a6-9d5556fba579.png)
+![](/notes-assets/langchain4j/1778393344454-ff24cad4-5872-48f5-82a6-9d5556fba579.png)
 
 方式二
 
-![](/blog/notes-assets/langchain4j/1778393578543-5f209284-f13f-444d-8db1-600dac3c9268.png)
+![](/notes-assets/langchain4j/1778393578543-5f209284-f13f-444d-8db1-600dac3c9268.png)
 
-![](/blog/notes-assets/langchain4j/1778393674114-5f9167aa-2b56-451c-b785-313498e7546b.png)
+![](/notes-assets/langchain4j/1778393674114-5f9167aa-2b56-451c-b785-313498e7546b.png)
 
 #### 1.3.2 新建工程
 
-![](/blog/notes-assets/langchain4j/1778394015306-b2f08315-7cc3-4250-b3ba-17e2cef32b7e.png)
+![](/notes-assets/langchain4j/1778394015306-b2f08315-7cc3-4250-b3ba-17e2cef32b7e.png)
 
 maven 默认路径
 
-![](/blog/notes-assets/langchain4j/1778394630467-e50785ee-9cfc-4482-8e26-3dd190780a00.png)
+![](/notes-assets/langchain4j/1778394630467-e50785ee-9cfc-4482-8e26-3dd190780a00.png)
 
 如果有同学 Java 有问题，可以找其他同学拷贝 repository 文件夹下的东西，覆盖。
 
@@ -105,7 +105,7 @@ public class AgentApplication {
 }
 ```
 
-![](/blog/notes-assets/langchain4j/1778394396701-79b50fe5-1f98-4540-a73a-ab53cd991d06.png)
+![](/notes-assets/langchain4j/1778394396701-79b50fe5-1f98-4540-a73a-ab53cd991d06.png)
 
 #### 1.3.5 配置全局配置文件
 
@@ -116,11 +116,11 @@ server:
     context-path: /
 ```
 
-![](/blog/notes-assets/langchain4j/1778394454827-cb0b04bc-057e-4df4-97a8-653bab715967.png)
+![](/notes-assets/langchain4j/1778394454827-cb0b04bc-057e-4df4-97a8-653bab715967.png)
 
 运行项目
 
-![](/blog/notes-assets/langchain4j/1778394482761-b6bc12d2-2048-48d2-9d96-e6c723350ed7.png)
+![](/notes-assets/langchain4j/1778394482761-b6bc12d2-2048-48d2-9d96-e6c723350ed7.png)
 
 #### 1.3.6 整合 Swagger
 
@@ -167,7 +167,7 @@ public class SwaggerConfig {
 }
 ```
 
-![](/blog/notes-assets/langchain4j/1778395003049-cee6c3a5-42b8-4bf3-9ba7-c22607143a65.png)
+![](/notes-assets/langchain4j/1778395003049-cee6c3a5-42b8-4bf3-9ba7-c22607143a65.png)
 
 #### 1.3.7 编写测试代码
 
@@ -281,7 +281,7 @@ Langchain4j OpenAI 的依赖
 
 #### 1.4.2 入门测试
 
-![](/blog/notes-assets/langchain4j/1778397451489-95916c06-47a2-4f5b-8c24-9b210c59a26c.png)
+![](/notes-assets/langchain4j/1778397451489-95916c06-47a2-4f5b-8c24-9b210c59a26c.png)
 
 ```java
 /**
@@ -1031,7 +1031,7 @@ public class SeparateChatAssistantServiceTest {
 }
 ```
 
-![](/blog/notes-assets/langchain4j/1778900267249-69af28e3-d752-41e9-8ed3-fbff16c7a639.png)
+![](/notes-assets/langchain4j/1778900267249-69af28e3-d752-41e9-8ed3-fbff16c7a639.png)
 
 ---
 
@@ -1114,7 +1114,7 @@ String chat(@MemoryId Integer memoryId, @UserMessage String userMessage);
 你是一个旅游助手，可以回答任何和旅游相关的问题。今天是 {{current_date}}。
 ```
 
-![](/blog/notes-assets/langchain4j/1778902261543-632e0acb-6a1b-4f98-8fa1-adf0bc1b7828.png)
+![](/notes-assets/langchain4j/1778902261543-632e0acb-6a1b-4f98-8fa1-adf0bc1b7828.png)
 
 配置
 
@@ -1217,7 +1217,7 @@ public void testChatMemory2() {
 }
 ```
 
-![](/blog/notes-assets/langchain4j/1778903483739-78a2f609-f203-4750-938e-fe13c5405525.png)
+![](/notes-assets/langchain4j/1778903483739-78a2f609-f203-4750-938e-fe13c5405525.png)
 
 ### 4.3 @SystemMessage 和 @V 结合使用
 
@@ -1360,9 +1360,9 @@ public class ChatController {
 
 ### 5.6 测试
 
-![](/blog/notes-assets/langchain4j/1778913035691-785b61d0-1820-440b-a557-b4daa3dc9d2e.png)
+![](/notes-assets/langchain4j/1778913035691-785b61d0-1820-440b-a557-b4daa3dc9d2e.png)
 
-![](/blog/notes-assets/langchain4j/1766043680607-3a937af8-6f44-401c-8541-35b5e0d1e0c2.png)
+![](/notes-assets/langchain4j/1766043680607-3a937af8-6f44-401c-8541-35b5e0d1e0c2.png)
 
 **待优化：**
 
@@ -1392,7 +1392,7 @@ Function Calling 函数调用，也叫 Tools 工具。
 
 流程如图：
 
-![](/blog/notes-assets/langchain4j/1750037557079-dbc515f9-583a-4507-a462-c96981fc6f5c.png)
+![](/notes-assets/langchain4j/1750037557079-dbc515f9-583a-4507-a462-c96981fc6f5c.png)
 
 **注意：** 并不是所有大模型都支持 Function Calling，比如 DeepSeek-R1 模型就不支持。
 
@@ -1466,7 +1466,7 @@ public class TestToolAgent {
 
 测试后可以查看持久化存储中 SYSTEM、USER、AI 以及 Tools 的消息，分析 tools 的调用流程：
 
-![](/blog/notes-assets/langchain4j/1778916580737-e9fce734-cb36-4e4d-8a09-ad0bd4b87265.png)
+![](/notes-assets/langchain4j/1778916580737-e9fce734-cb36-4e4d-8a09-ad0bd4b87265.png)
 
 ### 6.2 @Tool 注解的可选字段
 
@@ -1512,11 +1512,11 @@ public class CalculatorTools {
 }
 ```
 
-![](/blog/notes-assets/langchain4j/1766046773201-63e3424d-67d5-48ac-8df9-db0b14767ee4.png)
+![](/notes-assets/langchain4j/1766046773201-63e3424d-67d5-48ac-8df9-db0b14767ee4.png)
 
 ### 6.5 查询天气预报的接口
 
-![](/blog/notes-assets/langchain4j/1778917858398-f7bd1b47-8b50-4a2f-b4a9-34a7a19b6912.png)
+![](/notes-assets/langchain4j/1778917858398-f7bd1b47-8b50-4a2f-b4a9-34a7a19b6912.png)
 
 ```
 1. 获取指定城市的编码
@@ -1526,9 +1526,9 @@ https://restapi.amap.com/v3/geocode/geo?address=成都&key=YOUR_KEY
 https://restapi.amap.com/v3/weather/weatherInfo?city=610100&extensions=all&key=YOUR_KEY
 ```
 
-![](/blog/notes-assets/langchain4j/1778917964602-91ddf144-f3d9-4954-9baf-d79f507ffa86.png)
+![](/notes-assets/langchain4j/1778917964602-91ddf144-f3d9-4954-9baf-d79f507ffa86.png)
 
-![](/blog/notes-assets/langchain4j/1778918012611-d6813602-2b4b-4066-9859-024162c927b5.png)
+![](/notes-assets/langchain4j/1778918012611-d6813602-2b4b-4066-9859-024162c927b5.png)
 
 入口类
 
@@ -1668,7 +1668,7 @@ public class WeatherTools {
 6、今天是 {{current_date}}。
 ```
 
-![](/blog/notes-assets/langchain4j/1778920223726-a409daf1-2e66-4d41-8e38-61ebf5eda724.png)
+![](/notes-assets/langchain4j/1778920223726-a409daf1-2e66-4d41-8e38-61ebf5eda724.png)
 
 #### 6.6.3 编写 AI Service
 
@@ -1717,7 +1717,7 @@ public class TestToolAgent {
 
 ### 7.1 整合 Mybatis Plus
 
-![](/blog/notes-assets/langchain4j/1747461918720-7030c82a-3d0d-4f8a-9ad7-2e97dd00da3b.png)
+![](/notes-assets/langchain4j/1747461918720-7030c82a-3d0d-4f8a-9ad7-2e97dd00da3b.png)
 
 #### 7.1.1 导入 mybatis-plus 自动装配的依赖
 
@@ -1856,7 +1856,7 @@ public class AgentApplication {
 
 #### 7.2.1 创建表
 
-![](/blog/notes-assets/langchain4j/1779499577035-dd5173ea-f4d5-4c8e-b05b-f6de3fa08f49.png)
+![](/notes-assets/langchain4j/1779499577035-dd5173ea-f4d5-4c8e-b05b-f6de3fa08f49.png)
 
 ```sql
 CREATE TABLE `fr_appointment` (
@@ -1871,7 +1871,7 @@ CREATE TABLE `fr_appointment` (
 );
 ```
 
-![](/blog/notes-assets/langchain4j/1766047159259-3cef3373-06ef-4bec-b675-9de91039c64d.png)
+![](/notes-assets/langchain4j/1766047159259-3cef3373-06ef-4bec-b675-9de91039c64d.png)
 
 #### 7.2.2 编写 POJO
 
@@ -2284,7 +2284,7 @@ public interface FurongAgent {
 
 ### 7.5 测试
 
-![](/blog/notes-assets/langchain4j/1766108733190-92e67b8e-4236-440f-9657-4276f9561a3c.png)
+![](/notes-assets/langchain4j/1766108733190-92e67b8e-4236-440f-9657-4276f9561a3c.png)
 
 ---
 
@@ -2294,7 +2294,7 @@ public interface FurongAgent {
 
 大模型并非完美，预训练数据导致了基础差异和不可进化。
 
-![画板](/blog/notes-assets/langchain4j/1749787148297-333c6d05-c233-41ae-bfb1-75dc1fddbeff.jpeg)
+![画板](/notes-assets/langchain4j/1749787148297-333c6d05-c233-41ae-bfb1-75dc1fddbeff.jpeg)
 
 **预训练数据陈旧**
 - Claude: 2023年8月
@@ -2312,7 +2312,7 @@ public interface FurongAgent {
 
 ### 8.2 RAG：检索增强生成是什么
 
-![检索增强生成](/blog/notes-assets/langchain4j/1749180067133-7497a048-7ad7-4753-87ad-384d298414e5.jpeg)
+![检索增强生成](/notes-assets/langchain4j/1749180067133-7497a048-7ad7-4753-87ad-384d298414e5.jpeg)
 
 **检索增强生成** 将原始问题以及提示词信息发送给大语言模型之前，先通过外部知识库检索相关信息，然后将检索结果和原始问题一起发送给大模型，大模型依据外部知识库再结合自身的训练数据，组织自然语言回答问题。通过这种方式，大语言模型可以获取到特定领域的相关信息，并能够利用这些信息进行回复。
 
@@ -2330,17 +2330,17 @@ public interface FurongAgent {
 4. 将相关文档嵌入提示词。
 5. 提交大模型得到一个更优质答案。
 
-![画板](/blog/notes-assets/langchain4j/1749449097410-d427b2d3-d51e-42ab-9879-d339c245e5d4.jpeg)
+![画板](/notes-assets/langchain4j/1749449097410-d427b2d3-d51e-42ab-9879-d339c245e5d4.jpeg)
 
 ### 8.4 数据预处理
 
 **文档向量化是进行向量搜索的前置条件。**
 
-![流程](/blog/notes-assets/langchain4j/1749187036004-292e6782-2493-449e-a801-d40d6643eba8.png)
+![流程](/notes-assets/langchain4j/1749187036004-292e6782-2493-449e-a801-d40d6643eba8.png)
 
 加载文档 → 分割文档 → 嵌入文档 → 存储文档
 
-![流程](/blog/notes-assets/langchain4j/1749187161546-90cd8f83-c213-431a-a161-2bf8941759bf.png)
+![流程](/notes-assets/langchain4j/1749187161546-90cd8f83-c213-431a-a161-2bf8941759bf.png)
 
 各种文档 → 各种 loader → 文本切片 → 向量化 → 向量存储 → 向量检索
 
@@ -2528,19 +2528,19 @@ public void testDocumentSpliter() {
 
 当我们有了一组切好的 documents 后，接下来的一步就需要向量化，进而可以实现向量搜索。
 
-![embedding](/blog/notes-assets/langchain4j/1749439945031-04178080-1830-4cd0-89dd-bf4e3317ea38.png)
+![embedding](/notes-assets/langchain4j/1749439945031-04178080-1830-4cd0-89dd-bf4e3317ea38.png)
 
 embedding 是将数据对象（如文本）映射到固定大小的连续一维数字数组（向量空间）的技术。向量空间通常具有几百到几千的维度，每个维度代表某个语义特征或属性，然后我们可以使用数学运算来比较嵌入向量。
 
-![向量空间](/blog/notes-assets/langchain4j/1749440065468-1211aacc-098b-4ea3-ab4c-8a742cbeaffc.png)
+![向量空间](/notes-assets/langchain4j/1749440065468-1211aacc-098b-4ea3-ab4c-8a742cbeaffc.png)
 
 在 embedding 向量空间中，语义相似的实体在向量空间中映射得更近，而不相似的实体映射得更远，这也是向量模型需要学习的目标。
 
-![相似度](/blog/notes-assets/langchain4j/1751010577462-4810f9ec-2bac-4e7c-83ff-74fbbe25119d.png)
+![相似度](/notes-assets/langchain4j/1751010577462-4810f9ec-2bac-4e7c-83ff-74fbbe25119d.png)
 
 通过计算两个向量之间的距离，可以判断向量相似度。欧氏距离越小，相似度越高；余弦距离越大，相似度越高。
 
-![距离计算](/blog/notes-assets/langchain4j/1751010938736-0d6a0ef1-435b-4ae9-beb8-d6cbd376e487.png)
+![距离计算](/notes-assets/langchain4j/1751010938736-0d6a0ef1-435b-4ae9-beb8-d6cbd376e487.png)
 
 ### 8.11 项目中集成 RAG
 
@@ -2629,7 +2629,7 @@ public String addAppointment(Appointment appointment) {
 
 测试
 
-![](/blog/notes-assets/langchain4j/1779521402994-c3d13379-6644-4f9e-9a1d-a6a3da3c23fb.png)
+![](/notes-assets/langchain4j/1779521402994-c3d13379-6644-4f9e-9a1d-a6a3da3c23fb.png)
 
 ---
 
@@ -2690,7 +2690,7 @@ public class EmbeddingTest {
 
 创建索引
 
-![](/blog/notes-assets/langchain4j/1779522309850-c9e35701-1356-4da5-b50b-1810d9eb7ad3.png)
+![](/notes-assets/langchain4j/1779522309850-c9e35701-1356-4da5-b50b-1810d9eb7ad3.png)
 
 #### 9.3.2 导入依赖
 
@@ -2969,4 +2969,4 @@ public class ChatController {
     }
 }
 
-![](/blog/notes-assets/langchain4j/1779525827225-c69e8b69-c131-4b0d-bdef-483499c4f3df.png)
+![](/notes-assets/langchain4j/1779525827225-c69e8b69-c131-4b0d-bdef-483499c4f3df.png)
