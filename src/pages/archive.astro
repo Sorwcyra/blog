@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import { getAll } from '../lib/posts';
+
+const entries = getAll().sort((a,b) => b.date.localeCompare(a.date));
+---
+<Base title="内容归档 · Sorwcyra">
+  <EntryList entries={entries} archive />
+</Base>

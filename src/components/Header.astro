@@ -1,0 +1,127 @@
+---
+import Icon from './Icon.astro';
+import Search from './Search.astro';
+
+const { home } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.slice(base.length);
+const links = [
+  { title: '首页', href: `${base}/`, icon: 'home', active: home || path.startsWith('/posts/') },
+  { title: '笔记', href: `${base}/notes/`, icon: 'book', active: path.startsWith('/notes') },
+  { title: '归档', href: `${base}/archive/`, icon: 'archive', active: path.startsWith('/archive') },
+  { title: '关于', href: 'https://sorwcyra.github.io/', icon: 'user', active: false },
+] as const;
+---
+<header class:list={{ home }}>
+  <div class="bar">
+    <a href={`${base}/`} class="logo">
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+        <path d="M1 15.9 34 3 24.4 32 16 22.7 30.2 6.6 12.9 20.4Z"/>
+        <path d="m13.9 23.5.4 6.4 3.9-3.8Z" opacity=".8"/>
+      </svg>
+      Sorwcyra
+    </a>
+    <nav id="nav" aria-label="主导航">
+      {links.map(({ title, href, icon, active }) => (
+        <a href={href} aria-current={active ? 'page' : undefined}>
+          <Icon name={icon} size={17} />{title}
+        </a>
+      ))}
+    </nav>
+    <div class="actions">
+      <button id="search-btn" aria-label="搜索文章和笔记" title="搜索"><Icon name="search" size={22}/></button>
+      <button id="theme-btn" aria-label="切换深浅色" title="切换深浅色">
+        <span class="moon"><Icon name="moon" size={21}/></span>
+        <span class="sun"><Icon name="sun" size={22}/></span>
+      </button>
+      <a class="github" href="https://github.com/Sorwcyra" target="_blank" rel="noopener" aria-label="GitHub">
+        <Icon name="github" size={21} />
+      </a>
+      <button class="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="nav"><Icon name="menu" size={23}/></button>
+    </div>
+  </div>
+</header>
+<Search />
+
+<script>
+  const header = document.querySelector('header')!;
+  const menu = header.querySelector('.menu')!;
+  const theme = document.querySelector('#theme-btn')!;
+  const root = document.documentElement;
+
+  const syncHeader = () => header.classList.toggle('scrolled', window.scrollY > 20);
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
+  function setMenu(open: boolean) {
+    header.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target as Node)) setMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && header.classList.contains('open')) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+
+  theme.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {
+      // 站点存储不可用时只切换本页。
+    }
+  });
+</script>
+
+<style>
+  header {
+    position: sticky; top: 0; z-index: 10; background: var(--surface);
+    box-shadow: var(--shadow); transition: background .2s ease;
+  }
+  .home { margin-bottom: calc(-1 * var(--bar)); }
+  .home:not(.scrolled, .open) {
+    background: transparent; color: white; box-shadow: none;
+    text-shadow: 0 1px 5px #0a367340;
+  }
+  .bar {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    width: min(90%, 1300px); height: var(--bar); margin: auto;
+  }
+  .logo, nav, nav a, .actions { display: flex; align-items: center; }
+  .logo { justify-self: start; gap: 8px; font-size: 23px; font-weight: 750; letter-spacing: -.6px; }
+  header:not(.home) .logo svg, header:is(.scrolled,.open) .logo svg { color: var(--blue); }
+  .home:not(.scrolled, .open) .bar { filter: drop-shadow(0 1px 3px #0035704d); }
+  nav { gap: clamp(22px, 3vw, 44px); }
+  nav a { position: relative; gap: 7px; height: 42px; font-size: 15px; font-weight: 600; }
+  nav a::after {
+    content: ''; position: absolute; bottom: 0; left: 10%; width: 80%; height: 2.5px;
+    border-radius: 4px; background: currentColor; transform: scaleX(0); transition: transform .2s;
+  }
+  nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
+  header:not(.home) [aria-current], header:is(.scrolled,.open) [aria-current] { color: var(--accent); }
+  .actions { justify-self: end; gap: 6px; }
+  .actions > * { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; }
+  .actions > *:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .sun, :global(.dark) .moon, .actions .menu { display: none; }
+  :global(.dark) .sun { display: block; }
+  @media (max-width: 820px) {
+    .bar { grid-template-columns: 1fr auto; width: calc(100% - 32px); }
+    .logo { font-size: 20px; gap: 5px; }
+    .logo svg { width: 29px; }
+    .actions { gap: 0; }
+    .actions .menu { display: grid; }
+    .actions .github, nav { display: none; }
+    .open nav {
+      position: absolute; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 8px; top: 100%; left: 0; width: 100%; padding: 4px 18px 20px;
+      background: var(--surface); border-radius: 0 0 16px 16px; box-shadow: var(--shadow);
+    }
+    nav a { justify-content: center; border-radius: 10px; background: var(--bg); }
+    nav a::after { display: none; }
+  }
+</style>

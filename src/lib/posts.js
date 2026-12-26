@@ -1,5 +1,6 @@
 const postModules = import.meta.glob('../posts/*.md', { eager: true });
 const noteModules = import.meta.glob('../notes/*.md', { eager: true });
+const covers = import.meta.glob('../images/posts/*.webp', { eager: true, import: 'default' });
 
 function toEntry([path, mod], kind) {
   const slug = path.split('/').pop().replace(/\.md$/, '');
@@ -7,6 +8,8 @@ function toEntry([path, mod], kind) {
   return {
     slug,
     kind,
+    cover: kind === 'post' ? covers[`../images/posts/${slug}.webp`]?.src : undefined,
+    minutes: kind === 'post' ? Math.max(1, Math.ceil(mod.rawContent().replace(/\s/g, '').length / 400)) : null,
     title: fm.title ?? slug,
     summary: fm.summary ?? '',
     date: fm.date ? String(fm.date).slice(0, 10) : '',

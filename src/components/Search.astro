@@ -1,0 +1,60 @@
+---
+import { getAll } from '../lib/posts';
+import Icon from './Icon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const entries = getAll();
+---
+<dialog aria-label="搜索文章和笔记" id="search">
+  <form method="dialog">
+    <Icon name="search" size={22} />
+    <input type="search" placeholder="搜索标题、摘要或标签" aria-label="搜索关键词" autofocus />
+    <button aria-label="关闭搜索"><Icon name="close" size={22}/></button>
+  </form>
+  <div class="results">
+    {entries.map(entry => (
+      <a href={`${base}/${entry.kind}s/${entry.slug}/`} data-key={[entry.title, entry.summary, ...entry.tags].join(' ').toLowerCase()}>
+        <span>{entry.kind === 'post' ? '文章' : '笔记'}</span>
+        {entry.title}
+      </a>
+    ))}
+    <p hidden role="status">没有匹配的文章或笔记，试试其他关键词。</p>
+  </div>
+</dialog>
+
+<script>
+  const search = document.querySelector<HTMLDialogElement>('#search')!;
+  const input = search.querySelector('input')!;
+  const items = search.querySelectorAll('a');
+  const empty = search.querySelector('p')!;
+  document.querySelector('#search-btn')!.addEventListener('click', () => search.showModal());
+  search.addEventListener('click', e => {
+    if (e.target === search) search.close();
+  });
+  input.addEventListener('input', () => {
+    const key = input.value.toLowerCase().trim();
+    items.forEach(item => item.hidden = !item.dataset.key!.includes(key));
+    empty.hidden = !!search.querySelector('a:not([hidden])');
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      search.querySelector<HTMLAnchorElement>('a:not([hidden])')?.click();
+    }
+  });
+</script>
+
+<style>
+  dialog {
+    width: min(92vw, 600px); margin: 14dvh auto auto; border: 0;
+    color: var(--text); background: var(--surface); border-radius: var(--radius);
+  }
+  dialog::backdrop { background: #0c233f66; backdrop-filter: blur(5px); }
+  form { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--border); }
+  input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: inherit; font: inherit; }
+  .results { max-height: 52dvh; overflow-y: auto; padding: 8px; font-size: 14px; }
+  a:not([hidden]) { display: flex; gap: 12px; align-items: baseline; padding: 12px; border-radius: 10px; }
+  a:is(:hover,:focus-visible) { background: var(--tag-bg); }
+  span { color: var(--accent); font-size: 12px; flex: none; }
+  p { padding: 22px; color: var(--muted); text-align: center; }
+</style>

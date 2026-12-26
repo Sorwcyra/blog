@@ -1,109 +1,130 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import Sidebar from '../components/Sidebar.astro';
 import { getPosts, getNotes } from '../lib/posts';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const posts = getPosts();
 const notes = getNotes();
-const recentNotes = notes.slice(0, 6);
 ---
-<Base title="sorwcyra blog · 汪晨阳">
-  <section class="intro">
-    <h1>写点过程。</h1>
-    <p>
-      记录 RAG 与 Agent 的工程细节、踩过的坑，以及一些还在长的想法。
-      不追热点，只写自己真跑过的东西。
-    </p>
-  </section>
-
-  <ul class="list">
-    {posts.map((p) => (
-      <li>
-        <a class="item" href={`${base}/posts/${p.slug}/`}>
-          <time>{p.date}</time>
-          <h2>{p.title}</h2>
-          <p>{p.summary}</p>
-          {p.tags.length > 0 && (
-            <div class="tags">
-              {p.tags.map((t) => <span>{t}</span>)}
-            </div>
-          )}
-        </a>
-      </li>
-    ))}
-  </ul>
-
-  {posts.length === 0 && <p class="empty">还没有文章。</p>}
-
-  {notes.length > 0 && (
-    <section class="notes-sec">
-      <div class="sec-head">
-        <h2>学习笔记</h2>
-        <a href={`${base}/notes/`}>全部 {notes.length} 篇 →</a>
+<Base title="Sorwcyra's Blog · 汪晨阳">
+  <Hero slot="hero" />
+  <div class="columns">
+    <section aria-labelledby="latest">
+      <div class="heading">
+        <h2 id="latest"><Icon name="feather" size={24} />最新文章</h2>
+        <div class="views" role="group" aria-label="文章布局">
+          <button aria-pressed="true" aria-label="列表视图" title="列表视图"><Icon name="list" size={20}/></button>
+          <button aria-pressed="false" aria-label="网格视图" title="网格视图"><Icon name="grid" size={18}/></button>
+        </div>
       </div>
-      <ul class="nlist">
-        {recentNotes.map((n) => (
+      <ul class="posts">
+        {posts.map(post => (
           <li>
-            <a href={`${base}/notes/${n.slug}/`}>
-              <span class="nt">{n.title}</span>
-              <span class="ntag">{n.tags[0] ?? ''}</span>
-              <time>{n.date.slice(2, 7).replace('-', '/')}</time>
+            <a class="post panel" href={`${base}/posts/${post.slug}/`}>
+              {post.cover && <div class="photo">
+                <img src={post.cover} alt="" loading="lazy" width="1008" height="672"/>
+              </div>}
+              <div class="copy">
+                <div class="meta">
+                  <time datetime={post.date}><Icon name="calendar" size={15}/>{post.date}</time>
+                  <span><Icon name="clock" size={15}/>{post.minutes} 分钟阅读</span>
+                </div>
+                <h3>{post.title}</h3>
+                <p>{post.summary}</p>
+                <div class="tags">
+                  {post.tags.map(tag => <span>{tag}</span>)}
+                </div>
+              </div>
             </a>
           </li>
         ))}
       </ul>
+      {posts.length === 0 && <p>还没有文章。</p>}
     </section>
-  )}
+    <Sidebar posts={posts} notes={notes}/>
+  </div>
 </Base>
 
+<script>
+  const posts = document.querySelector('.posts')!;
+  const views = document.querySelectorAll('.views button');
+  views.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      posts.classList.toggle('grid', index === 1);
+      views.forEach(view => view.setAttribute('aria-pressed', String(view === button)));
+    });
+  });
+</script>
+
 <style>
-  .intro { padding-bottom: 40px; border-bottom: 1px solid var(--border); }
-  .intro h1 { font-size: clamp(30px, 4.6vw, 42px); font-weight: 600; letter-spacing: -1px; line-height: 1.2; }
-  .intro p { margin-top: 14px; color: var(--muted); font-size: 14.6px; max-width: 520px; }
-
-  .list { list-style: none; }
-  .item {
-    display: block; padding: 26px 0; border-bottom: 1px solid var(--border);
-    transition: opacity .2s;
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr) 27%; align-items: start; gap: 28px; }
+  .heading, h2, .views, .meta, time, .meta span { display: flex; align-items: center; }
+  .heading { justify-content: space-between; margin-bottom: 20px; }
+  h2 { font-size: 22px; line-height: 1.4; gap: 10px; }
+  h2 :global(svg) { color: var(--blue); }
+  .views { gap: 3px; }
+  .views button { display: grid; place-items: center; width: 34px; height: 32px; color: var(--dim); border-radius: 8px; }
+  .views button:hover { background: var(--surface); }
+  .views button[aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--blue) 12%, transparent); }
+  .posts { display: grid; list-style: none; gap: 22px; }
+  .post {
+    display: flex; overflow: hidden; height: 100%; min-height: 222px;
+    transition: box-shadow .25s, transform .25s;
   }
-  .item:hover h2 { color: var(--accent); }
-  .item time { font-size: 12.5px; color: var(--dim); letter-spacing: .3px; }
-  .item h2 {
-    font-size: 19px; font-weight: 600; margin: 6px 0 6px; line-height: 1.45;
-    transition: color .2s;
+  .post:hover { transform: translateY(-3px); box-shadow: 0 8px 26px #234e8220; }
+  .photo { position: relative; overflow: hidden; flex: 0 0 38%; }
+  .photo img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; transition: transform .5s;
   }
-  .item p { color: var(--muted); font-size: 14px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .tags span {
-    font-size: 11.5px; color: var(--muted); background: var(--tag-bg);
-    border-radius: 99px; padding: 2px 10px;
+  .post:hover img { transform: scale(1.04); }
+  .copy { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 24px 26px; }
+  .meta { font-size: 13px; color: var(--dim); gap: 18px; line-height: 1.5; }
+  time, .meta span { gap: 6px; }
+  h3 { font-size: clamp(18px, 1.55vw, 21px); line-height: 1.45; margin: 10px 0; text-wrap: balance; }
+  .post:hover h3 { color: var(--accent); }
+  .copy p {
+    color: var(--muted); font-size: 14.5px; line-height: 1.8;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .empty { color: var(--muted); padding-top: 30px; }
-
-  /* 学习笔记区块 */
-  .notes-sec { margin-top: 54px; }
-  .sec-head {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-    padding-bottom: 14px; border-bottom: 1px solid var(--border);
+  .tags { margin-top: 18px; }
+  .tags span:nth-child(2n) { color: #19786d; background: #e6f8f3; }
+  .tags span:nth-child(3n) { color: #7360c0; background: #f2efff; }
+  :global(.dark) .tags span:nth-child(2n) { color: #81e4cd; background: #1a3b42; }
+  :global(.dark) .tags span:nth-child(3n) { color: #c6b7ff; background: #342f54; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid .post { flex-direction: column; }
+  .grid .photo { flex: none; aspect-ratio: 2; }
+  .grid .copy { padding: 20px; flex-grow: 1; justify-content: flex-start; }
+  .grid h3 { font-size: 18px; }
+  .grid .tags { margin-top: auto; padding-top: 18px; }
+  @media (max-width: 1100px) {
+    .columns { gap: 20px; grid-template-columns: minmax(0,1fr) 265px; }
+    .copy { padding: 20px; }
+    .photo { flex-basis: 36%; }
   }
-  .sec-head h2 { font-size: 15px; font-weight: 600; letter-spacing: .3px; }
-  .sec-head a { font-size: 12.5px; color: var(--muted); }
-  .sec-head a:hover { color: var(--text); }
-  .nlist { list-style: none; }
-  .nlist li { border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
-  .nlist a {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px 2px; font-size: 14px; transition: color .18s;
+  @media (max-width: 940px) {
+    .columns { display: block; }
+    section { margin-bottom: 24px; }
   }
-  .nlist a:hover { color: var(--accent); }
-  .nt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ntag {
-    flex: none; font-size: 11px; color: var(--dim);
-    border: 1px solid var(--border); border-radius: 99px; padding: 1px 8px;
-  }
-  .nlist time { flex: none; font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
-  @media (max-width: 560px) {
-    .ntag { display: none; }
-    .nt { font-size: 13.6px; }
+  @media (max-width: 680px) {
+    .posts { gap: 16px; }
+    .heading { margin-bottom: 16px; }
+    h2 { font-size: 20px; }
+    .post { min-height: 0; flex-direction: column; }
+    .photo { flex: none; aspect-ratio: 1.95; }
+    .copy { padding: 18px; }
+    .meta { font-size: 12px; gap: 14px; }
+    h3 { font-size: 17px; }
+    .copy p { font-size: 14px; }
+    .tags { margin-top: 12px; }
+    .grid { gap: 12px; }
+    .grid .photo { aspect-ratio: 1.45; }
+    .grid .copy { padding: 12px; }
+    .grid h3 { font-size: 15px; margin-bottom: 0; overflow-wrap: anywhere; }
+    .grid .tags, .grid p, .grid .meta span { display: none; }
   }
 </style>

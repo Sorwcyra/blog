@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+import avatar from '../images/github.webp';
+import { groupByTag } from '../lib/posts';
+
+const { posts, notes } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tags = groupByTag([...posts, ...notes]);
+---
+<aside>
+  <section class="panel profile">
+    <img src={avatar.src} width="98" height="98" alt="汪晨阳的 GitHub 头像"/>
+    <h2>Sorwcyra</h2>
+    <p>汪晨阳 · 关注 RAG 与 AI Agent</p>
+    <div class="stats">
+      <a href="#content"><strong>{posts.length}</strong>文章</a>
+      <a href={`${base}/notes/`}><strong>{notes.length}</strong>笔记</a>
+      <a href={`${base}/archive/#tags`}><strong>{tags.length}</strong>标签</a>
+    </div>
+    <div class="social">
+      <a href="https://github.com/Sorwcyra" target="_blank" rel="noopener"><Icon name="github"/>GitHub</a>
+      <a href={`${base}/rss.xml`}><Icon name="rss"/>RSS 订阅</a>
+    </div>
+  </section>
+
+  <section class="panel notes">
+    <div class="heading">
+      <h2><Icon name="book" size={21}/>学习笔记</h2>
+      <a href={`${base}/notes/`}>全部 <Icon name="right" size={16}/></a>
+    </div>
+    {notes.slice(0,6).map(note => (
+      <a class="note" href={`${base}/notes/${note.slug}/`}>
+        {note.title}
+        <time datetime={note.date}>{note.date}</time>
+      </a>
+    ))}
+  </section>
+</aside>
+
+<style>
+  aside { display: grid; gap: 22px; }
+  .profile { position: relative; overflow: hidden; isolation: isolate; padding: 30px 22px 22px; text-align: center; }
+  .profile::before {
+    content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 135px;
+    background: linear-gradient(transparent 0%, var(--surface) 100%),
+                url('../images/hero-sm.webp') 30% 36% / 195% auto;
+    opacity: .57;
+  }
+  :global(.dark) .profile::before {
+    background-image: linear-gradient(transparent 0%, var(--surface) 100%), url('../images/night-sm.webp');
+    opacity: 1;
+  }
+  img { display: block; margin: 0 auto 10px; border: 4px solid var(--surface); border-radius: 50%; box-shadow: 0 3px 14px #163d7220; }
+  .profile h2 { font-size: 23px; line-height: 1.5; }
+  p { font-size: 13.5px; margin-top: 3px; color: var(--muted); }
+  .stats, .social, .social a, .heading, .heading h2 { display: flex; align-items: center; }
+  .stats { margin: 20px 0; }
+  .stats a { flex: 1; font-size: 13px; color: var(--muted); }
+  .stats a + a { border-left: 1px solid var(--border); }
+  strong { display: block; font-size: 20px; color: var(--text); line-height: 1.4; }
+  a:hover, a:hover strong { color: var(--accent); }
+  .social { gap: 10px; }
+  .social a { flex: 1; justify-content: center; gap: 7px; border-radius: 10px; background: var(--bg); padding: 9px 0; font-size: 14px; font-weight: 500; }
+  .social a:last-child :global(svg) { color: #ed9743; }
+  .notes { padding: 20px 22px; }
+  .heading { justify-content: space-between; margin-bottom: 2px; }
+  .heading h2 { font-size: 17px; gap: 8px; }
+  .heading h2 :global(svg) { color: var(--blue); }
+  .heading a { color: var(--accent); font-size: 13px; }
+  .note { display: block; font-size: 14px; line-height: 1.6; padding: 14px 0; }
+  .note + .note { border-top: 1px solid var(--border); }
+  .note:last-child { padding-bottom: 0; }
+  time { display: block; font-size: 12px; color: var(--dim); margin-top: 4px; }
+  @media (max-width: 940px) {
+    aside { grid-template-columns: 1fr 1.3fr; align-items: start; }
+  }
+  @media (max-width: 680px) {
+    aside { grid-template-columns: 1fr; gap: 16px; }
+    .profile { order: 1; }
+  }
+</style>

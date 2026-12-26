@@ -1,0 +1,50 @@
+/* 文章正文 */
+.prose { overflow-wrap: anywhere; font-size: 16px; line-height: 1.95; color: var(--prose); }
+.prose > * + * { margin-top: 1.15em; }
+.prose h2 {
+  font-size: 21px; font-weight: 600; color: var(--text);
+  margin-top: 2.1em; padding-top: 1.2em; border-top: 1px solid var(--border);
+}
+.prose > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.prose h3 { font-size: 17px; font-weight: 600; color: var(--text); margin-top: 1.7em; }
+.prose h4 { font-size: 15.6px; font-weight: 600; color: var(--text); margin-top: 1.55em; }
+.prose h5 { font-size: 14.6px; font-weight: 600; color: var(--prose-soft); margin-top: 1.4em; }
+.prose p { color: var(--prose-soft); }
+.prose strong { color: var(--text); font-weight: 600; }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose ul, .prose ol { padding-left: 1.35em; }
+.prose li { margin: 0.35em 0; color: var(--prose-soft); }
+.prose blockquote {
+  border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; color: var(--muted);
+}
+.prose code {
+  background: var(--tag-bg); border-radius: 5px; padding: 1.5px 6px;
+  font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+  font-size: 0.88em;
+}
+.prose pre {
+  background: var(--code-bg) !important; border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px; overflow-x: auto; font-size: 13px; line-height: 1.7;
+}
+.prose pre code { background: none; padding: 0; font-size: inherit; }
+/* 代码高亮：Shiki 双主题（github-light / github-dark-dimmed），按当前主题取色 */
+.prose pre code span { color: var(--shiki-light); }
+html.dark .prose pre code span { color: var(--shiki-dark); }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 13.8px; }
+.prose th, .prose td {
+  border: 1px solid var(--border); padding: 7px 12px; text-align: left;
+  overflow-wrap: anywhere; line-height: 1.7;
+}
+.prose th { background: var(--bg); font-weight: 600; }
+.prose img {
+  max-width: 100%; height: auto; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface);
+  image-rendering: -webkit-optimize-contrast;
+}
+.prose p > img:only-child { display: block; margin: 0 auto; }
+.prose .image-error {
+  display: block; border: 1px dashed var(--border); background: var(--bg);
+  padding: 12px; border-radius: 10px; text-align: center; color: var(--dim); font-size: 14px;
+}
+.prose hr { border: none; border-top: 1px solid var(--border); }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }

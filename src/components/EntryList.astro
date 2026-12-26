@@ -1,0 +1,107 @@
+---
+import { groupByTag } from '../lib/posts';
+
+const { entries, archive = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tags = groupByTag(entries);
+const filters = archive ? tags : tags.filter(([, items]) => items.length >= 2);
+---
+<div class="directory">
+  <section class="intro">
+    <h1>{archive ? '内容归档' : '学习笔记'}</h1>
+    <p>{entries.length} 篇{archive ? '文章与笔记' : '笔记'} · {tags.length} 个标签</p>
+  </section>
+  <div class="panel">
+    <div id="tags" role="group" aria-label="按标签筛选">
+      <button aria-pressed="true">全部</button>
+      {filters.map(([tag, items]) => (
+        <button aria-pressed="false" data-tag={tag} class:list={{ extra: items.length === 1 }}>
+          {tag} <small>{items.length}</small>
+        </button>
+      ))}
+      {archive && tags.some(([, items]) => items.length === 1) &&
+        <button id="more-tags" aria-expanded="false">更多标签</button>}
+    </div>
+    <ul class:list={{ archive }}>
+      {entries.map(entry => (
+        <li data-tags={JSON.stringify(entry.tags)}>
+          <a href={`${base}/${entry.kind}s/${entry.slug}/`}>
+            <div class="row">
+              {archive && <span>{entry.kind === 'note' ? '笔记' : '文章'}</span>}
+              <h2>{entry.title}</h2>
+              <time datetime={entry.date}>{entry.date}</time>
+            </div>
+            {!archive && <>
+              <p>{entry.summary}</p>
+              <div class="tags">{entry.tags.map(tag => <span>{tag}</span>)}</div>
+            </>}
+          </a>
+        </li>
+      ))}
+    </ul>
+    {entries.length === 0 && <p>还没有内容。</p>}
+  </div>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#tags [aria-pressed]');
+  const more = document.getElementById('more-tags');
+  more?.addEventListener('click', () => {
+    const expanded = more.getAttribute('aria-expanded') !== 'true';
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded ? '收起标签' : '更多标签';
+  });
+  const entries = document.querySelectorAll<HTMLElement>('[data-tags]');
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      const tag = button.dataset.tag;
+      entries.forEach(entry => {
+        entry.hidden = !!tag && !JSON.parse(entry.dataset.tags!).includes(tag);
+      });
+    });
+  });
+</script>
+
+<style>
+  .directory { max-width: 930px; margin: auto; }
+  .intro {
+    border-radius: var(--radius); color: white; padding: 32px 38px; margin-bottom: 22px;
+    background: linear-gradient(90deg,#0a437abb,transparent 80%), url('../images/hero-sm.webp') center 32% / cover;
+  }
+  :global(.dark) .intro { background-image: url('../images/night-sm.webp'); }
+  h1 { font-size: 32px; }
+  .intro p { color: inherit; font-size: 14px; }
+  .panel { padding: 0 32px 10px; }
+  #tags { display: flex; flex-wrap: wrap; gap: 8px; padding: 24px 0; }
+  button {
+    font-size: 13px; color: var(--muted); background: var(--bg); padding: 5px 13px;
+    border-radius: 9px;
+  }
+  button:hover { color: var(--accent); }
+  button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+  #more-tags { background: transparent; color: var(--accent); }
+  #tags:has([aria-expanded="false"]) .extra[aria-pressed="false"] { display: none; }
+  small { margin-left: 3px; }
+  ul { list-style: none; }
+  li { border-top: 1px solid var(--border); }
+  a { display: block; padding: 24px 0; }
+  .row { display: flex; align-items: baseline; gap: 12px; }
+  .row span { color: var(--accent); font-size: 13px; flex: none; }
+  h2 { flex: 1; font-size: 18px; line-height: 1.55; overflow-wrap: anywhere; }
+  a:hover h2 { color: var(--accent); }
+  time { flex: none; font-size: 13px; color: var(--dim); }
+  a p { font-size: 14.5px; color: var(--muted); margin: 6px 0 12px; }
+  .archive h2 { font-size: 16px; font-weight: 500; }
+  .archive a { padding: 16px 0; }
+  @media (max-width: 680px) {
+    .intro { padding: 22px; margin-bottom: 16px; }
+    h1 { font-size: 26px; }
+    .panel { padding: 0 18px; }
+    button { padding: 4px 9px; }
+    .row { display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; }
+    time { grid-row: 1; }
+    h2 { grid-row: 2; grid-column: 1 / -1; font-size: 17px; }
+    a { padding: 18px 0; }
+  }
+</style>
