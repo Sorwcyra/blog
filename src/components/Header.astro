@@ -2,17 +2,18 @@
 import Icon from './Icon.astro';
 import Search from './Search.astro';
 
-const { home } = Astro.props;
+const { overlay } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.slice(base.length);
 const links = [
-  { title: '首页', href: `${base}/`, icon: 'home', active: home || path.startsWith('/posts/') },
+  { title: '首页', href: `${base}/`, icon: 'home', active: !path || path === '/' || path.startsWith('/posts/') },
+  { title: '项目', href: `${base}/projects/`, icon: 'folder', active: path.startsWith('/projects') },
   { title: '笔记', href: `${base}/notes/`, icon: 'book', active: path.startsWith('/notes') },
   { title: '归档', href: `${base}/archive/`, icon: 'archive', active: path.startsWith('/archive') },
-  { title: '关于', href: 'https://sorwcyra.github.io/', icon: 'user', active: false },
+  { title: '关于', href: `${base}/about/`, icon: 'user', active: path.startsWith('/about') },
 ] as const;
 ---
-<header class:list={{ home }}>
+<header class:list={{ overlay }}>
   <div class="bar">
     <a href={`${base}/`} class="logo">
       <svg width="34" height="34" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
@@ -29,7 +30,7 @@ const links = [
       ))}
     </nav>
     <div class="actions">
-      <button id="search-btn" aria-label="搜索文章和笔记" title="搜索"><Icon name="search" size={22}/></button>
+      <button id="search-btn" aria-label="站内搜索" title="搜索"><Icon name="search" size={22}/></button>
       <button id="theme-btn" aria-label="切换深浅色" title="切换深浅色">
         <span class="moon"><Icon name="moon" size={21}/></span>
         <span class="sun"><Icon name="sun" size={22}/></span>
@@ -83,8 +84,8 @@ const links = [
     position: sticky; top: 0; z-index: 10; background: var(--surface);
     box-shadow: var(--shadow); transition: background .2s ease;
   }
-  .home { margin-bottom: calc(-1 * var(--bar)); }
-  .home:not(.scrolled, .open) {
+  .overlay { margin-bottom: calc(-1 * var(--bar)); }
+  .overlay:not(.scrolled, .open) {
     background: transparent; color: white; box-shadow: none;
     text-shadow: 0 1px 5px #0a367340;
   }
@@ -94,8 +95,8 @@ const links = [
   }
   .logo, nav, nav a, .actions { display: flex; align-items: center; }
   .logo { justify-self: start; gap: 8px; font-size: 23px; font-weight: 750; letter-spacing: -.6px; }
-  header:not(.home) .logo svg, header:is(.scrolled,.open) .logo svg { color: var(--blue); }
-  .home:not(.scrolled, .open) .bar { filter: drop-shadow(0 1px 3px #0035704d); }
+  header:not(.overlay) .logo svg, header:is(.scrolled,.open) .logo svg { color: var(--blue); }
+  .overlay:not(.scrolled, .open) .bar { filter: drop-shadow(0 1px 3px #0035704d); }
   nav { gap: clamp(22px, 3vw, 44px); }
   nav a { position: relative; gap: 7px; height: 42px; font-size: 15px; font-weight: 600; }
   nav a::after {
@@ -103,7 +104,7 @@ const links = [
     border-radius: 4px; background: currentColor; transform: scaleX(0); transition: transform .2s;
   }
   nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
-  header:not(.home) [aria-current], header:is(.scrolled,.open) [aria-current] { color: var(--accent); }
+  header:not(.overlay) [aria-current], header:is(.scrolled,.open) [aria-current] { color: var(--accent); }
   .actions { justify-self: end; gap: 6px; }
   .actions > * { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; }
   .actions > *:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
@@ -117,11 +118,11 @@ const links = [
     .actions .menu { display: grid; }
     .actions .github, nav { display: none; }
     .open nav {
-      position: absolute; display: grid; grid-template-columns: 1fr 1fr;
+      position: absolute; display: grid; grid-template-columns: repeat(5, 1fr);
       gap: 8px; top: 100%; left: 0; width: 100%; padding: 4px 18px 20px;
       background: var(--surface); border-radius: 0 0 16px 16px; box-shadow: var(--shadow);
     }
-    nav a { justify-content: center; border-radius: 10px; background: var(--bg); }
+    nav a { height: 64px; flex-direction: column; gap: 3px; justify-content: center; border-radius: 10px; background: var(--bg); font-size: 13px; }
     nav a::after { display: none; }
   }
 </style>

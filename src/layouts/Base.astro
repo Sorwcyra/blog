@@ -27,7 +27,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </script>
 </head>
 <body>
-  <Header home={Astro.slots.has('hero')} />
+  <Header overlay={Astro.slots.has('hero')} />
   <slot name="hero" />
   <main class="wrap" id="content">
     <slot />

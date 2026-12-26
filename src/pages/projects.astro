@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import TravelGallery from '../components/TravelGallery.astro';
+import { projects } from '../lib/projects';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="我的项目 · 汪晨阳" description="行迹 TravelAgent、法智云、DS Vision、研途智策与仓储智能巡逻系统。查看项目截图、代码和技术文章。">
+  <Hero slot="hero" page="projects" />
+  <div class="works">
+    {projects.map(project => (
+      <article class:list={['panel', { feature: project.id === 'travelagent' }]} id={project.id}>
+        {project.id !== 'travelagent' && <img class="cover" src={project.cover} alt="" loading="lazy" />}
+        <div class="copy">
+          <div class="category">{project.category}</div>
+          <h2>{project.title}</h2>
+          <p>{project.summary}</p>
+          {project.detail && <p>{project.detail}</p>}
+          <div class="tags">{project.tags.map(tag => <span>{tag}</span>)}</div>
+          <div class="links">
+            {project.links.map(({label, href}) => (
+              <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel="noopener">
+                {label}<Icon name={href.startsWith('https:') ? 'external' : 'right'} size={15}/>
+              </a>
+            ))}
+          </div>
+        </div>
+        {project.id === 'travelagent' && <TravelGallery />}
+      </article>
+    ))}
+  </div>
+  <a class="next panel" href={`${base}/about/#next`}>
+    <span>接下来，我想让智能体学会测试和修复 H5 游戏</span>
+    <span>看我的毕业设计计划 <Icon name="right"/></span>
+  </a>
+</Base>
+
+<style>
+  .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+  article { display: flex; flex-direction: column; overflow: hidden; scroll-margin-top: 20px; }
+  article:target { outline: 2px solid var(--blue); }
+  .cover { display: block; width: 100%; aspect-ratio: 2.45; object-fit: cover; }
+  .copy { display: flex; flex-direction: column; flex: 1; padding: 25px 30px 28px; }
+  .category { color: var(--accent); font-size: 14px; font-weight: 600; }
+  h2 { margin: 4px 0 10px; font-size: 24px; line-height: 1.4; }
+  p { font-size: 15px; color: var(--muted); line-height: 1.9; }
+  p + p { margin-top: 8px; }
+  .tags { margin: auto 0 18px; padding-top: 20px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .links a { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: var(--accent); font-weight: 500; }
+  .links a:hover, .next:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .feature {
+    display: grid; grid-template-columns: 39% minmax(0, 1fr); align-items: center; gap: 36px;
+    grid-column: 1 / -1; padding: 32px;
+  }
+  .feature .copy { padding: 0; }
+  .feature h2 { font-size: 28px; }
+  .feature .links { padding: 0; border: 0; }
+  .feature .links a { background: var(--accent); color: var(--surface); border-radius: 10px; padding: 8px 16px; gap: 9px; }
+  .next { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 26px; gap: 10px; padding: 26px 32px; font-weight: 600; }
+  .next span + span { color: var(--accent); font-size: 14px; }
+  @media (max-width: 940px) {
+    .feature { grid-template-columns: 1fr; gap: 22px; }
+    .copy { padding: 22px; }
+  }
+  @media (max-width: 680px) {
+    .works { grid-template-columns: 1fr; gap: 18px; }
+    h2, .feature h2 { font-size: 22px; }
+    p { font-size: 14px; }
+    .feature, .copy, .next { padding: 20px; }
+    .links { column-gap: 14px; }
+    .cover { aspect-ratio: 2; }
+  }
+</style>

@@ -1,14 +1,33 @@
 ---
 import Icon from './Icon.astro';
+import avatar from '../images/github.webp';
+
+interface Props { page?: 'home' | 'about' | 'projects' }
+const { page = 'home' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<section class="hero">
+<section class:list={['hero', { city: page !== 'home' }]}>
+  {page === 'home' ? <>
   <div class="intro">
     <h1>Sorwcyra's Blog<svg viewBox="0 0 58 50" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
       <path d="m6 23 6-18m7 24L37 9M25 39l25-6" stroke-width="5"/>
     </svg></h1>
-    <p>记录代码与生活，写下还在生长的想法。</p>
+    <p>你好，我是汪晨阳。在重庆写代码，做 AI 应用。</p>
+    <div class="quick">
+      <a href={`${base}/about/`}><Icon name="user" size={16}/>关于我</a>
+      <a href={`${base}/projects/`}><Icon name="folder" size={16}/>我的项目</a>
+    </div>
   </div>
-  <a href="#content" aria-label="阅读最新文章"><Icon name="down" size={34} /></a>
+  <a class="scroll" href="#content" aria-label="阅读最新文章"><Icon name="down" size={34} /></a>
+  </> : (
+    <div class="wrap identity">
+      {page === 'about' && <img src={avatar.src} width="116" height="116" alt="Sorwcyra 的头像" />}
+      <div>
+        <h1>{page === 'about' ? '汪晨阳' : '我的项目'} <span>{page === 'about' ? 'Sorwcyra' : 'Projects'}</span></h1>
+        <p>{page === 'about' ? '重庆 · 数据科学与大数据技术 · 2027 届' : 'AI 应用、开源工具和机器人实践'}</p>
+      </div>
+    </div>
+  )}
   <svg class="waves" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
     <path opacity=".36" d="M0 12Q320 46 673 23T1440 18V48H0Z"/>
     <path opacity=".5" d="M0 23C420 -15 909 77 1440 8V48H0Z"/>
@@ -35,41 +54,72 @@ import Icon from './Icon.astro';
                 radial-gradient(ellipse 38% 72% at 28% 49%, #063d835e, transparent);
   }
   .intro {
-    position: absolute; top: 46%; left: 27%; transform: translate(-50%, -50%);
+    position: absolute; top: 51%; left: 27%; transform: translate(-50%, -50%);
     text-align: center; white-space: nowrap; text-shadow: 0 3px 15px #0a366943;
   }
-  h1 {
+  .intro h1 {
     position: relative; font: 400 clamp(52px, 5.25vw, 116px)/1.25 'Kaushan Script', cursive;
     transform: rotate(-3deg);
   }
   h1 svg { position: absolute; right: -.65em; top: .02em; width: .55em; transform: rotate(5deg); }
-  p {
+  .intro p {
     margin-top: clamp(16px, 1.6vw, 28px); font-size: clamp(16px, 1.28vw, 22px);
     letter-spacing: .13em; font-weight: 500; text-shadow: 0 1px 5px #164a86b3;
   }
-  a {
+  .quick { display: flex; justify-content: center; gap: 15px; margin-top: clamp(18px, 1.8vw, 28px); }
+  .quick a {
+    display: inline-flex; align-items: center; gap: 7px; line-height: 1; border-radius: 99px;
+    padding: 12px 21px; border: 1px solid #ffffffa6; font-weight: 600; font-size: 14px;
+    backdrop-filter: blur(7px); background: #093f7959; transition: transform .2s;
+  }
+  .quick a:first-child { color: #115fba; background: white; text-shadow: none; }
+  .quick a:hover { transform: translateY(-2px); }
+  .scroll {
     position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%);
     display: grid; place-items: center; width: 52px; height: 48px;
     filter: drop-shadow(0 2px 4px #002c67b3); transition: bottom .24s;
   }
-  a:hover { bottom: 5%; }
+  .scroll:hover { bottom: 5%; }
   .waves { position: absolute; inset: auto 0 -1px; width: 100%; height: 9%; fill: var(--bg); pointer-events: none; }
+  .hero.city {
+    --scene: url('../images/chongqing.webp'); background-position: 50% 42%;
+    height: clamp(280px, 22vw, 460px);
+  }
+  :global(.dark) .hero.city { --scene: url('../images/chongqing-night.webp'); }
+  .city::before {
+    background: linear-gradient(#08285475, transparent 44%), linear-gradient(90deg, #00265499, #00366255 43%, transparent 73%);
+  }
+  .identity {
+    height: 100%; padding-top: calc(var(--bar) - 12px);
+    display: flex; align-items: center; gap: 26px; text-shadow: 0 2px 8px #03255e70;
+  }
+  .identity img { width: clamp(88px, 8.2vw, 124px); height: auto; border: 4px solid white; border-radius: 50%; }
+  .identity h1 { font-size: clamp(34px, 3.25vw, 52px); line-height: 1.4; }
+  .identity h1 span { margin-left: 6px; font: 400 .75em 'Kaushan Script', cursive; }
+  .identity p { margin-top: 8px; letter-spacing: .07em; font-weight: 500; }
   @media (min-width: 721px) and (max-width: 980px) {
     .hero { height: 37.5vw; min-height: 325px; background-position: 45% center; }
-    .intro { top: 48%; }
-    h1 { font-size: 5.9vw; }
-    p { font-size: 1.8vw; letter-spacing: .08em; }
+    .intro { top: 54%; }
+    .intro h1 { font-size: 5.9vw; }
+    .intro p { font-size: 1.8vw; letter-spacing: .03em; }
+    .quick a { padding: 10px 17px; font-size: 13px; }
   }
   @media (max-width: 720px) {
     .hero {
       --scene: url('../images/hero-sm.webp');
-      height: clamp(380px, 91vw, 460px); background-position: 78% center;
+      height: clamp(410px, 98vw, 480px); background-position: 78% center;
     }
     :global(.dark) .hero { --scene: url('../images/night-sm.webp'); }
-    .hero::before { background: linear-gradient(#002b6452, transparent 30%, #001b3e12 48%, #0027548c 82%, #00275412); }
-    .intro { top: auto; left: 50%; bottom: 18%; transform: translateX(-50%); }
-    h1 { font-size: clamp(35px, 10.5vw, 54px); }
-    p { font-size: clamp(12px, 3.6vw, 16px); margin-top: 14px; }
-    a { bottom: 5%; }
+    .hero::before { background: linear-gradient(#002b646e, transparent 30%, #001b3e28 48%, #0027549e 82%, #00275412); }
+    .intro { top: auto; left: 50%; bottom: 14%; transform: translateX(-50%); }
+    .intro h1 { font-size: clamp(35px, 10.5vw, 54px); }
+    .intro p { font-size: clamp(12px, 3.45vw, 16px); margin-top: 14px; letter-spacing: .03em; }
+    .quick a { padding: 10px 16px; font-size: 13px; }
+    .scroll { display: none; }
+    .hero.city { height: 280px; background-position: 82% center; }
+    .identity { padding: 0 0 46px; align-items: end; gap: 14px; }
+    .identity img { width: clamp(55px, 18vw, 84px); border-width: 3px; }
+    .identity h1 { font-size: clamp(24px, 7.2vw, 34px); }
+    .identity p { font-size: clamp(11px, 3.25vw, 15px); letter-spacing: 0; margin-top: 2px; }
   }
 </style>

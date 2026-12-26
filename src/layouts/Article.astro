@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import { projects } from '../lib/projects';
 import 'katex/dist/katex.min.css';
 import '../styles/prose.css';
 
@@ -15,6 +16,8 @@ interface Props {
   origin?: string;
 }
 const { title, date, tags, summary, cover, backHref, backLabel, kind = 'post', origin } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const related = projects.find(project => project.links.some(link => link.href === `${base}/${kind}s/${Astro.params.slug}/`));
 ---
 <Base title={`${title} · Sorwcyra`} description={summary}>
   <article class="panel">
@@ -29,6 +32,7 @@ const { title, date, tags, summary, cover, backHref, backLabel, kind = 'post', o
     <div class="prose">
       <slot />
     </div>
+    {related && <a class="related" href={`${base}/projects/#${related.id}`}>相关项目 · {related.title} →</a>}
     {origin && <p class="origin">同步自 Obsidian 笔记：{origin}</p>}
   </article>
 </Base>
@@ -55,6 +59,7 @@ const { title, date, tags, summary, cover, backHref, backLabel, kind = 'post', o
   }
   .back { font-size: 13px; color: var(--muted); }
   .back:hover { color: var(--text); }
+  .related { display: block; margin-top: 36px; padding: 16px 20px; background: var(--tag-bg); color: var(--accent); border-radius: 12px; }
   h1 {
     font-size: clamp(25px, 3.6vw, 34px); font-weight: 600; line-height: 1.35;
     letter-spacing: -.5px; margin: 18px 0 12px; text-wrap: balance;

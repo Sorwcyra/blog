@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const shots = [
+  ['itinerary', '成都三日游 · 行程与预算'],
+  ['day-route', '每日路线 · 宽窄巷子到人民公园'],
+  ['validation', '执行过程 · 校验地点列表'],
+  ['replan', '自动重排 · 对比调整前后'],
+  ['local', '西安天气与美食地图'],
+  ['flights', '成都到北京 · 航班与高铁对比'],
+  ['trains', '成都到重庆 · 高铁余票'],
+  ['hotels', '成都春熙路 · 附近酒店'],
+  ['tickets', '西安城墙 · 门票与预约'],
+].map(([file, title]) => ({ src: `${base}/travelagent/${file}.webp`, title }));
+---
+<figure id="gallery" data-shots={JSON.stringify(shots)}>
+  <button class="preview" aria-label="放大查看行迹项目截图">
+    <img src={shots[0].src} alt={shots[0].title}/>
+    <span><Icon name="zoom" size={17} /></span>
+  </button>
+  <figcaption>
+    <button data-step="-1" aria-label="上一张">‹</button>
+    <span aria-live="polite">{shots[0].title}　1 / {shots.length}</span>
+    <button data-step="1" aria-label="下一张">›</button>
+  </figcaption>
+  <dialog aria-label="行迹项目截图">
+    <div class="bar">
+      <button data-step="-1" aria-label="上一张">‹</button>
+      <span aria-live="polite"></span>
+      <button data-step="1" aria-label="下一张">›</button>
+      <button class="close" aria-label="关闭大图"><Icon name="close"/></button>
+    </div>
+    <a href={shots[0].src} target="_blank" rel="noopener" aria-label="在新标签页查看原图"><img src={shots[0].src} alt={shots[0].title}/></a>
+  </dialog>
+</figure>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('#gallery')!;
+  const shots: {src: string; title: string}[] = JSON.parse(gallery.dataset.shots!);
+  const dialog = gallery.querySelector('dialog')!;
+  const original = dialog.querySelector('a')!;
+  let index = 0;
+
+  function show(step: number) {
+    index = (index + step + shots.length) % shots.length;
+    const { src, title } = shots[index];
+    original.href = src;
+    gallery.querySelectorAll('img').forEach(image => {
+      image.src = src;
+      image.alt = title;
+    });
+    gallery.querySelectorAll('[aria-live]').forEach(label => {
+      label.textContent = `${title}　${index + 1} / ${shots.length}`;
+    });
+  }
+  gallery.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
+    button.addEventListener('click', () => show(Number(button.dataset.step)));
+  });
+  gallery.querySelector('.preview')!.addEventListener('click', () => {
+    show(0);
+    dialog.showModal();
+  });
+  gallery.querySelector('.close')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(-1);
+    if (e.key === 'ArrowRight') show(1);
+  });
+</script>
+
+<style>
+  figure { min-width: 0; }
+  .preview {
+    display: block; position: relative; width: 100%; border-radius: 12px;
+    overflow: hidden; border: 1px solid var(--border); cursor: zoom-in;
+  }
+  .preview span {
+    display: grid; place-items: center; position: absolute; bottom: 12px; right: 12px;
+    color: white; background: #122940bb; width: 34px; height: 34px; border-radius: 9px;
+  }
+  img { display: block; width: 100%; }
+  .preview img { aspect-ratio: 2.2; object-fit: contain; background: white; }
+  figcaption, .bar {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 13px; gap: 6px; text-align: center;
+  }
+  figcaption { margin-top: 10px; color: var(--muted); }
+  .bar { padding: 8px; }
+  .bar span { flex: 1; }
+  button:not(.preview) {
+    background: var(--bg); color: var(--accent); border-radius: 50%;
+    width: 34px; height: 34px; flex: none; font: 25px/1 Arial, sans-serif;
+  }
+  button:hover { box-shadow: 0 0 0 2px var(--blue); }
+  dialog { width: min(96vw, 1920px); margin: auto; border: none; border-radius: 14px; background: var(--surface); color: var(--text); }
+  dialog::backdrop { background: #040c1bd4; }
+  dialog img { max-height: 80dvh; object-fit: contain; cursor: zoom-in; }
+  @media (max-width: 520px) {
+    figcaption, .bar { font-size: 12px; }
+    dialog a { display: block; overflow-x: auto; }
+    dialog img { width: 840px; max-width: none; }
+  }
+</style>

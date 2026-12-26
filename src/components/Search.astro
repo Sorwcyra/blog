@@ -1,24 +1,33 @@
 ---
 import { getAll } from '../lib/posts';
+import { projects } from '../lib/projects';
 import Icon from './Icon.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const entries = getAll();
 ---
-<dialog aria-label="搜索文章和笔记" id="search">
+<dialog aria-label="站内搜索" id="search">
   <form method="dialog">
     <Icon name="search" size={22} />
-    <input type="search" placeholder="搜索标题、摘要或标签" aria-label="搜索关键词" autofocus />
+    <input type="search" placeholder="搜索项目、文章或笔记" aria-label="搜索关键词" autofocus />
     <button aria-label="关闭搜索"><Icon name="close" size={22}/></button>
   </form>
   <div class="results">
+    <a href={`${base}/about/`} data-key="关于我 汪晨阳 sorwcyra 个人介绍 联系 重庆 竞赛 论文 经历 毕业设计 h5">
+      <span>关于</span>汪晨阳 · 经历与下一步
+    </a>
+    {projects.map(project => (
+      <a href={`${base}/projects/#${project.id}`} data-key={[project.id, project.title, project.category, project.summary, ...project.tags].join(' ').toLowerCase()}>
+        <span>项目</span>{project.title} · {project.category}
+      </a>
+    ))}
     {entries.map(entry => (
       <a href={`${base}/${entry.kind}s/${entry.slug}/`} data-key={[entry.title, entry.summary, ...entry.tags].join(' ').toLowerCase()}>
         <span>{entry.kind === 'post' ? '文章' : '笔记'}</span>
         {entry.title}
       </a>
     ))}
-    <p hidden role="status">没有匹配的文章或笔记，试试其他关键词。</p>
+    <p hidden role="status">没有匹配的内容，试试其他关键词。</p>
   </div>
 </dialog>
 
@@ -29,7 +38,7 @@ const entries = getAll();
   const empty = search.querySelector('p')!;
   document.querySelector('#search-btn')!.addEventListener('click', () => search.showModal());
   search.addEventListener('click', e => {
-    if (e.target === search) search.close();
+    if (e.target === search || (e.target as Element).closest('a')) search.close();
   });
   input.addEventListener('input', () => {
     const key = input.value.toLowerCase().trim();
