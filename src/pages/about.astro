@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title="关于汪晨阳 · Sorwcyra" description="汪晨阳的教育背景、竞赛成绩、校园经历、论文与开源项目。">
+<Base title="关于汪晨阳 · Sorwcyra" description="汪晨阳的教育背景、竞赛成绩、会议论文与毕业设计。">
   <Hero slot="hero" page="about" />
   <div class="profile panel">
     <section class="bio">
@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <dl>
         <dt>本科</dt><dd>长江师范学院 · 数据科学与大数据技术</dd>
         <dt>交换学习</dt><dd>重庆大学卓越工程师学院 · 人工智能</dd>
-        <dt>技术方向</dt><dd>Python 后端开发、AI 智能体、RAG</dd>
+        <dt>技术方向</dt><dd>Python、Agent</dd>
         <dt>校内荣誉</dt><dd>校级特等学业奖学金、一等学业奖学金、创新能力先进个人</dd>
       </dl>
       <div class="contact">
@@ -27,88 +27,40 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <h2><Icon name="clock" size={22}/>历程</h2>
       <ol>
         <li>
-          <time datetime="2024-04">2024.04</time>
+          <span class="period">2024.04</span>
           <div>
             <h3>第十五届蓝桥杯 · 重庆赛区一等奖</h3>
             <p>C/C++ 程序设计大学 B 组。</p>
           </div>
         </li>
         <li>
-          <time datetime="2024-09">2024.09</time>
+          <span class="period">2025.05 — 2025.08</span>
           <div>
-            <h3>学院学生会实践部 · C 语言课程助教</h3>
-            <p>组织校级装机大赛，参赛人数超过 200 人。连续两届辅导大一学生学习 C 语言，为校赛选拔出题。</p>
+            <h3>算法竞赛 · 四项国家级及省级奖项</h3>
+            <p>5 月，CCPC 重庆市赛铜奖（重庆市第十三届大学生程序设计大赛）。</p>
+            <p>6 月，ICPC 贵州省赛铜牌、第十六届蓝桥杯全国总决赛 C/C++ 程序设计大学 B 组三等奖。</p>
+            <p>8 月，睿抗机器人开发者大赛（RAICOM）编程技能竞赛全国总决赛三等奖。</p>
           </div>
         </li>
         <li>
-          <time datetime="2025-05">2025.05</time>
+          <span class="period">2025.05 — 2025.11</span>
           <div>
-            <h3>CCPC 重庆市赛 · 铜奖</h3>
-            <p>三人组队参加重庆市第十三届大学生程序设计大赛。</p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2025-06">2025.06</time>
-          <div>
-            <h3>ICPC 贵州省赛 · 铜牌</h3>
-            <p>同月获第十六届蓝桥杯全国总决赛 C/C++ 程序设计大学 B 组三等奖。</p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2025-08">2025.08</time>
-          <div>
-            <h3>睿抗机器人开发者大赛 · 全国总决赛三等奖</h3>
-            <p>参赛项目为编程技能竞赛。</p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2025-08">2025.08</time>
-          <div>
-            <h3>图书馆勤工助学</h3>
-            <p>开发了一个能从邮件中提取赛事信息并自动填表的工具。获校 AI 素养大赛第一名。</p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2025-09">2025.09</time>
-          <div>
-            <h3>音乐学院勤工助学</h3>
-            <p>参与大学生创新创业训练项目「五音愈心」，获校级一等奖并入选市赛。</p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2025-11">2025.11</time>
-          <div>
-            <h3>FSDM 2025 · 会议论文第二作者</h3>
+            <h3>FSDM 2025 · EI 会议论文第二作者</h3>
             <p>使用 Faster R-CNN 和 YOLOv5，比较六种数据增强方法对水面塑料瓶识别效果的影响。</p>
             <a href="https://doi.org/10.3233/FAIA251661" target="_blank" rel="noopener">Improving Plastic Bottles Recognition with Data Augmentation Methods <Icon name="external" size={14}/></a>
           </div>
         </li>
         <li>
-          <time datetime="2026-08">2026.08</time>
+          <span class="period">2026.08 — 2026.10</span>
           <div>
-            <h3>damn-agent · 开源文档贡献</h3>
-            <p>补充 uv、conda 环境配置及依赖管理说明，<a href="https://github.com/iammm0/damn-agent/pull/8" target="_blank" rel="noopener">PR #8</a> 已合并。</p>
+            <h3>中国移动杯智能体赛道 · 二等奖</h3>
           </div>
         </li>
         <li>
-          <time datetime="2026-11">2026.11</time>
+          <span class="period">2026.11 — 2027.05</span>
           <div>
-            <h3>法智云与 DS Vision · 技术文章</h3>
-            <p>发布<a href={`${base}/posts/fazhiyun-rag-pipeline/`}>法律问答的检索与引用设计</a>和<a href={`${base}/posts/ds-vision-skill/`}>纯文本模型的读图工具设计</a>两篇文章。</p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-11">2026.11</time>
-          <div>
-            <h3>毕业设计 · 进行中</h3>
-            <p><a href={`${base}/projects/#h5-game-agent`}>面向 H5 游戏的智能体代码生成与自动修复工作流</a></p>
-          </div>
-        </li>
-        <li>
-          <time datetime="2026-12">2026.12</time>
-          <div>
-            <h3><a href={`${base}/projects/#travelagent`}>行迹 TravelAgent</a> · 旅行规划助手</h3>
-            <p>实现多轮对话修改行程、逐日路线规划和预算校验，公开项目源码及运行说明。</p>
+            <h3>毕业设计开题 · 进行中</h3>
+            <p><a href={`${base}/projects/#h5-game-agent`}>《面向 H5 游戏的智能体代码生成与自动修复系统》</a></p>
           </div>
         </li>
       </ol>
@@ -129,8 +81,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .contact { flex-wrap: wrap; gap: 12px; }
   .contact a { gap: 7px; font-size: 14px; font-weight: 600; padding: 7px 14px; background: var(--tag-bg); border-radius: 10px; }
   ol { list-style: none; margin-top: 24px; }
-  li { display: grid; grid-template-columns: 92px 1fr; }
-  time { color: var(--accent); font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  li { display: grid; grid-template-columns: 172px 1fr; }
+  .period { color: var(--accent); font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 600; }
   li div { position: relative; padding: 0 0 28px 28px; border-left: 1px solid var(--border); }
   li:last-child div { border-color: transparent; padding-bottom: 0; }
   li div::before {
@@ -151,6 +103,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     li { display: block; position: relative; margin-left: 5px; padding-left: 19px; border-left: 1px solid var(--border); }
     li:last-child { border-color: transparent; }
     li div { position: static; padding: 4px 0 22px; border: 0; }
-    time { font-size: 13px; }
+    .period { font-size: 13px; }
   }
 </style>
