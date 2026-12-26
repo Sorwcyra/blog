@@ -1,5 +1,4 @@
 import train from '../images/projects/travel.webp';
-import law from '../images/posts/fazhiyun-rag-pipeline.webp';
 import camera from '../images/posts/ds-vision-skill.webp';
 import robot from '../images/projects/robot.webp';
 import desk from '../images/posts/hermes-agent-guide.webp';
@@ -17,20 +16,6 @@ export const projects = [
     summary: '输入目的地、天数、人数和预算，行迹会列出每天的路线和预计花费。行程有变，直接在对话里修改，其他偏好会保留。',
     detail: '系统会核对路程耗时、重复景点和总预算。遇到不合理的安排，每天最多重排一次，并标出需要核实的路段。',
     links: [{ label: '查看源码', href: `${github}/TravelAgent` }],
-  },
-  {
-    id: 'fazhiyun',
-    title: '法智云',
-    category: '法律知识问答',
-    cover: law.src,
-    tags: ['RAG', 'Qdrant', 'FastAPI', 'LoRA'],
-    summary: '查询法规或法律术语时，法智云会在回答中列出引用的条文，方便读者对照原文。',
-    detail: '系统按法条拆分文档，用关键词和向量两种方式查找相关条文，再按相关性排序，选出回答问题的依据。',
-    links: [
-      { label: '查看源码', href: `${github}/fazhiyun` },
-      { label: '检索设计', href: `${base}/posts/fazhiyun-rag-pipeline/` },
-      { label: '微调笔记', href: `${base}/notes/law-llm-lora-finetune/` },
-    ],
   },
   {
     id: 'ds-vision',

@@ -1,6 +1,14 @@
-const postModules = import.meta.glob('../posts/*.md', { eager: true });
-const noteModules = import.meta.glob('../notes/*.md', { eager: true });
-const covers = import.meta.glob('../images/posts/*.webp', { eager: true, import: 'default' });
+// 下架内容保留在仓库中，笔记重新同步后也不参与站点构建。
+const postModules = import.meta.glob(
+  ['../posts/*.md', '!../posts/fazhiyun-rag-pipeline.md'], { eager: true }
+);
+const noteModules = import.meta.glob(
+  ['../notes/*.md', '!../notes/law-llm-lora-finetune.md'], { eager: true }
+);
+const covers = import.meta.glob(
+  ['../images/posts/*.webp', '!../images/posts/fazhiyun-rag-pipeline.webp'],
+  { eager: true, import: 'default' }
+);
 
 function toEntry([path, mod], kind) {
   const slug = path.split('/').pop().replace(/\.md$/, '');
