@@ -1,8 +1,8 @@
 import train from '../images/projects/travel.webp';
 import law from '../images/posts/fazhiyun-rag-pipeline.webp';
 import camera from '../images/posts/ds-vision-skill.webp';
-import campus from '../images/projects/campus.webp';
 import robot from '../images/projects/robot.webp';
+import desk from '../images/posts/hermes-agent-guide.webp';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const github = 'https://github.com/Sorwcyra';
@@ -14,8 +14,8 @@ export const projects = [
     category: '旅行规划助手',
     cover: train.src,
     tags: ['LangGraph', 'FastAPI', 'React', '高德地图'],
-    summary: '说好两个人去成都，临出发又多了一位朋友。只要告诉行迹新的人数和预算，它就会沿用之前的天数和偏好，重新安排每天的路线和花费。',
-    detail: '规划时，程序会核对通勤时间、重复景点和总预算。遇到不合理的路线，每天最多重排一次，查不到的路段会标出来。',
+    summary: '输入目的地、天数、人数和预算，行迹会列出每天的路线和预计花费。行程有变，直接在对话里修改，其他偏好会保留。',
+    detail: '系统会核对路程耗时、重复景点和总预算。遇到不合理的安排，每天最多重排一次，并标出需要核实的路段。',
     links: [{ label: '查看源码', href: `${github}/TravelAgent` }],
   },
   {
@@ -24,7 +24,8 @@ export const projects = [
     category: '法律知识问答',
     cover: law.src,
     tags: ['RAG', 'Qdrant', 'FastAPI', 'LoRA'],
-    summary: '问一条法规时，我希望能点回原文核对。法智云按法律条文切分文档，结合关键词和向量检索找出相关段落，重排后再生成带出处的回答。',
+    summary: '查询法规或法律术语时，法智云会在回答中列出引用的条文，方便读者对照原文。',
+    detail: '系统按法条拆分文档，用关键词和向量两种方式查找相关条文，再按相关性排序，选出回答问题的依据。',
     links: [
       { label: '查看源码', href: `${github}/fazhiyun` },
       { label: '检索设计', href: `${base}/posts/fazhiyun-rag-pipeline/` },
@@ -37,7 +38,8 @@ export const projects = [
     category: '开源视觉工具',
     cover: camera.src,
     tags: ['ds-vision-skill', 'OCR', 'DeepSeek'],
-    summary: '把报错截图交给纯文本模型时，它往往只能看到文件名。我做了一个 Skill，先把截图转成文字和结构化描述，再交给模型分析。配套插件支持直接粘贴图片。',
+    summary: 'DS Vision 提取截图、扫描件和 PDF 中的文字，描述图表和界面布局，让纯文本模型也能分析图片内容。',
+    detail: '配套插件支持直接粘贴图片。处理长截图时，工具会先分段识别，再按原来的顺序拼接结果。',
     links: [
       { label: 'Skill 源码', href: `${github}/ds-vision-skill` },
       { label: '插件源码', href: `${github}/ds-vision-plugin` },
@@ -45,21 +47,24 @@ export const projects = [
     ],
   },
   {
-    id: 'yantu',
-    title: '研途智策',
-    category: '考研择校与备考',
-    cover: campus.src,
-    tags: ['多智能体', '低代码', '中国移动杯二等奖'],
-    summary: '我们三人用低代码平台搭了四个智能体，分工处理择校、备考和复试问题。遇到分数线，择校顾问会先查数据库，让每条推荐都能追溯到具体年份和院校记录。',
-    links: [{ label: '参赛经历', href: `${base}/about/#competition` }],
-  },
-  {
     id: 'smart-patrol-system',
     title: '仓储智能巡逻系统',
     category: '机器人与物联网',
     cover: robot.src,
     tags: ['ROS', 'MQTT', 'FastAPI', 'Vue'],
-    summary: '在后台画好巡逻路线、下发任务，松灵小车就能按路线巡逻。车端通过 MQTT 回传状态，值班人员可以查看实时位置、收到异常告警，也能回看历史轨迹。',
+    summary: '值班人员在后台设置仓库巡逻路线，下发任务后，可以实时查看小车的位置和运行状态，也能回看历史轨迹。',
+    detail: '松灵小车通过 ROS 执行巡逻任务，通过 MQTT 接收指令、回传数据。后台检测到异常时会发出告警。',
     links: [{ label: '项目仓库', href: 'https://gitee.com/gggxxxbbb/smart-patrol-system' }],
+  },
+  {
+    id: 'h5-game-agent',
+    title: 'H5 游戏开发智能体',
+    category: '毕业设计',
+    status: '进行中',
+    cover: desk.src,
+    tags: ['LangGraph', 'H5', '代码生成', '自动修复'],
+    summary: '研究如何根据游戏策划生成可运行的 H5 游戏，并在构建失败或运行报错时自动修复代码。',
+    detail: '目前在设计任务拆分、运行检查和错误定位流程，明确每次修复后要检查的内容和停止条件。',
+    links: [],
   },
 ];

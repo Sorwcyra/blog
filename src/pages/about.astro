@@ -2,126 +2,155 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
-import desk from '../images/posts/hermes-agent-guide.webp';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title="关于汪晨阳 · Sorwcyra" description="汪晨阳的项目、算法竞赛、论文与校园经历，以及接下来想做的 H5 游戏生成与自动修复工作流。">
+<Base title="关于汪晨阳 · Sorwcyra" description="汪晨阳的教育背景、竞赛成绩、校园经历、论文与开源项目。">
   <Hero slot="hero" page="about" />
-  <div class="profile">
-    <section class="panel bio">
-      <h2><Icon name="user" size={23}/>关于我</h2>
-      <p>我叫汪晨阳，网上常用 Sorwcyra。我在长江师范学院读数据科学与大数据技术，也在重庆大学卓越工程师学院交换学习人工智能。</p>
-      <p>我从用 C++ 打算法竞赛起步，现在主要用 Python 写后端、做 AI 应用。我喜欢琢磨模型给出答案之后的事。比如，<a href={`${base}/projects/#fazhiyun`}>法智云</a>引用的法条，能不能点回原文？<a href={`${base}/projects/#travelagent`}>行迹</a>排出的一天行程，算上路上的时间，还走得完吗？</p>
+  <div class="profile panel">
+    <section class="bio">
+      <h2><Icon name="user" size={22}/>个人简介</h2>
+      <dl>
+        <dt>本科</dt><dd>长江师范学院 · 数据科学与大数据技术</dd>
+        <dt>交换学习</dt><dd>重庆大学卓越工程师学院 · 人工智能</dd>
+        <dt>技术方向</dt><dd>Python 后端开发、AI 智能体、RAG</dd>
+        <dt>校内荣誉</dt><dd>校级特等学业奖学金、一等学业奖学金、创新能力先进个人</dd>
+      </dl>
       <div class="contact">
-        <a href="mailto:19112634506@163.com"><Icon name="mail"/>给我写信</a>
+        <a href="mailto:19112634506@163.com"><Icon name="mail"/>邮箱</a>
         <a href="https://github.com/Sorwcyra" target="_blank" rel="noopener"><Icon name="github"/>GitHub</a>
         <a href="https://ac.nowcoder.com/acm/contest/profile/57460426" target="_blank" rel="noopener">牛客主页 <Icon name="external" size={15}/></a>
       </div>
     </section>
 
-    <section class="panel next" id="next">
-      <img src={desk.src} alt="" />
-      <div>
-        <h2>接下来想做的事</h2>
-        <h3>让智能体学会修复 H5 游戏</h3>
-        <p>我的毕业设计还在开题阶段。我打算用 LangGraph 把游戏策划、代码生成、构建和运行检查串起来。</p>
-        <p>第一步是跑通一个能玩的原型。遇到构建失败或运行报错时，让智能体根据日志定位问题，限定修复次数，再运行一次检查。</p>
-        <p>最后，我计划用同一批策划做对比，看看加上自动修复后，有多少游戏能顺利运行，多花了多少时间。</p>
-      </div>
-    </section>
-
-    <section class="panel journey">
-      <h2><Icon name="feather" size={23}/>一路走来</h2>
+    <section id="journey">
+      <h2><Icon name="clock" size={22}/>历程</h2>
       <ol>
-        <li id="competition">
-          <time>2026 年秋</time>
-          <h3>和两位队友做考研择校助手</h3>
-          <p>我们把择校、备考和复试问题分给不同的智能体，整理了约 65 万行数据。<a href={`${base}/projects/#yantu`}>研途智策</a>获得中国移动杯智能体赛道二等奖。</p>
+        <li>
+          <time datetime="2024-04">2024.04</time>
+          <div>
+            <h3>第十五届蓝桥杯 · 重庆赛区一等奖</h3>
+            <p>C/C++ 程序设计大学 B 组。</p>
+          </div>
         </li>
         <li>
-          <time>2026 年</time>
-          <h3>写工具，也给开源项目补文档</h3>
-          <p>我给纯文本模型做了<a href={`${base}/posts/ds-vision-skill/`}>读图工具</a>，把设计取舍写成了文章。给 damn-agent 补充的 uv、conda 和依赖管理说明也已<a href="https://github.com/iammm0/damn-agent/pull/8" target="_blank" rel="noopener">合并</a>。</p>
+          <time datetime="2024-09">2024.09</time>
+          <div>
+            <h3>学院学生会实践部 · C 语言课程助教</h3>
+            <p>组织校级装机大赛，参赛人数超过 200 人。连续两届辅导大一学生学习 C 语言，为校赛选拔出题。</p>
+          </div>
         </li>
         <li>
-          <time>2025 年秋</time>
-          <h3>研究水面塑料瓶识别</h3>
-          <p>我们用 Faster R-CNN 和 YOLOv5 比较了六种数据增强方法。论文发表于 FSDM 2025，我是第二作者。</p>
-          <a class="paper" href="https://doi.org/10.3233/FAIA251661" target="_blank" rel="noopener">Improving Plastic Bottles Recognition with Data Augmentation Methods <Icon name="external" size={14}/></a>
+          <time datetime="2025-05">2025.05</time>
+          <div>
+            <h3>CCPC 重庆市赛 · 铜奖</h3>
+            <p>三人组队参加重庆市第十三届大学生程序设计大赛。</p>
+          </div>
         </li>
         <li>
-          <time>2024 年春至 2025 年夏</time>
-          <h3>从蓝桥杯到 ICPC 和 CCPC</h3>
-          <p>2024 年拿到蓝桥杯重庆赛区 C/C++ 大学 B 组一等奖。第二年，我和队友在 CCPC 重庆市赛、ICPC 贵州省赛都拿到铜奖，个人也获得蓝桥杯和睿抗编程技能赛全国三等奖。</p>
+          <time datetime="2025-06">2025.06</time>
+          <div>
+            <h3>ICPC 贵州省赛 · 铜牌</h3>
+            <p>同月获第十六届蓝桥杯全国总决赛 C/C++ 程序设计大学 B 组三等奖。</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2025-08">2025.08</time>
+          <div>
+            <h3>睿抗机器人开发者大赛 · 全国总决赛三等奖</h3>
+            <p>参赛项目为编程技能竞赛。</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2025-08">2025.08</time>
+          <div>
+            <h3>图书馆勤工助学</h3>
+            <p>开发了一个能从邮件中提取赛事信息并自动填表的工具。获校 AI 素养大赛第一名。</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2025-09">2025.09</time>
+          <div>
+            <h3>音乐学院勤工助学</h3>
+            <p>参与大学生创新创业训练项目「五音愈心」，获校级一等奖并入选市赛。</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2025-11">2025.11</time>
+          <div>
+            <h3>FSDM 2025 · 会议论文第二作者</h3>
+            <p>使用 Faster R-CNN 和 YOLOv5，比较六种数据增强方法对水面塑料瓶识别效果的影响。</p>
+            <a href="https://doi.org/10.3233/FAIA251661" target="_blank" rel="noopener">Improving Plastic Bottles Recognition with Data Augmentation Methods <Icon name="external" size={14}/></a>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-08">2026.08</time>
+          <div>
+            <h3>damn-agent · 开源文档贡献</h3>
+            <p>补充 uv、conda 环境配置及依赖管理说明，<a href="https://github.com/iammm0/damn-agent/pull/8" target="_blank" rel="noopener">PR #8</a> 已合并。</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11">2026.11</time>
+          <div>
+            <h3>法智云与 DS Vision · 技术文章</h3>
+            <p>发布<a href={`${base}/posts/fazhiyun-rag-pipeline/`}>法律问答的检索与引用设计</a>和<a href={`${base}/posts/ds-vision-skill/`}>纯文本模型的读图工具设计</a>两篇文章。</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11">2026.11</time>
+          <div>
+            <h3>毕业设计 · 进行中</h3>
+            <p><a href={`${base}/projects/#h5-game-agent`}>面向 H5 游戏的智能体代码生成与自动修复工作流</a></p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-12">2026.12</time>
+          <div>
+            <h3><a href={`${base}/projects/#travelagent`}>行迹 TravelAgent</a> · 旅行规划助手</h3>
+            <p>实现多轮对话修改行程、逐日路线规划和预算校验，公开项目源码及运行说明。</p>
+          </div>
         </li>
       </ol>
-      <a class="more" href={`${base}/projects/`}>浏览我的项目 <Icon name="right" size={17}/></a>
-    </section>
-
-    <section class="panel life">
-      <h2><Icon name="book" size={22}/>校园与日常</h2>
-      <p>在校期间，我多次获得校级特等和一等学业奖学金。我给两届大一新生做过 C 语言助教，也组织过两百多人的装机大赛。</p>
-      <p>在图书馆勤工助学时，我做了个小工具，把邮件里的赛事信息自动填进表格。在音乐学院参与的「五音愈心」大创项目获得了校级一等奖。</p>
-      <p>写代码时喜欢听轻音乐，周末喜欢爬山。去一座陌生的城市，我会先找当地的小馆子，为一顿好吃的多走两公里也乐意。</p>
     </section>
   </div>
 </Base>
 
 <style>
-  .profile {
-    display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr);
-    grid-template-areas: 'bio next' 'journey next' 'journey life';
-    grid-template-rows: auto auto 1fr; gap: 24px; align-items: start;
-  }
-  section { min-width: 0; padding: 30px 34px; scroll-margin-top: 20px; }
-  .bio { grid-area: bio; }
-  .journey { grid-area: journey; }
-  .paper { font-size: 14px; }
-  li p:has(+ .paper) { margin-bottom: 2px; }
-  .life { grid-area: life; padding: 26px; }
-  h2 { display: flex; align-items: center; gap: 10px; line-height: 1.5; font-size: 22px; }
+  .profile { max-width: 960px; margin: auto; padding: 36px clamp(24px, 4vw, 56px); }
+  h2, .contact, .contact a { display: flex; align-items: center; }
+  h2 { gap: 10px; font-size: 22px; line-height: 1.5; }
   h2 :global(svg) { color: var(--blue); }
-  p { font-size: 15.5px; color: var(--prose-soft); line-height: 1.95; margin: 14px 0; }
-  p:last-child { margin-bottom: 0; }
+  .bio { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 28px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 32px; margin: 20px 0; font-size: 15px; }
+  dt { color: var(--dim); }
   a { color: var(--accent); }
   a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .contact { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-  .contact a, .more {
-    display: inline-flex; gap: 7px; align-items: center; font-weight: 600; font-size: 14px;
-  }
-  .contact a { background: var(--tag-bg); padding: 8px 15px; border-radius: 10px; }
-  .contact a:first-child { color: var(--surface); background: var(--accent); }
-  .next { grid-area: next; padding: 0; overflow: hidden; }
-  .next img { display: block; width: 100%; aspect-ratio: 1.95; object-fit: cover; }
-  .next div { padding: 22px 26px 26px; }
-  .next h2 { color: var(--accent); font-size: 14px; }
-  .next h3 { font-size: 20px; margin-top: 6px; }
-  .next p, .life p { font-size: 14.5px; margin-top: 12px; }
-  ol { list-style: none; margin: 22px 0 0 6px; }
-  li { position: relative; padding: 0 0 24px 24px; border-left: 1px solid var(--border); scroll-margin-top: 20px; }
-  li:last-child { border-color: transparent; }
-  li::before {
-    content: ''; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px;
+  .contact { flex-wrap: wrap; gap: 12px; }
+  .contact a { gap: 7px; font-size: 14px; font-weight: 600; padding: 7px 14px; background: var(--tag-bg); border-radius: 10px; }
+  ol { list-style: none; margin-top: 24px; }
+  li { display: grid; grid-template-columns: 92px 1fr; }
+  time { color: var(--accent); font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 600; }
+  li div { position: relative; padding: 0 0 28px 28px; border-left: 1px solid var(--border); }
+  li:last-child div { border-color: transparent; padding-bottom: 0; }
+  li div::before {
+    content: ''; position: absolute; left: -5px; top: 9px; width: 9px; height: 9px;
     background: var(--blue); border-radius: 50%; box-shadow: 0 0 0 4px var(--tag-bg);
   }
-  time { color: var(--dim); font-size: 13px; vertical-align: top; }
-  h3 { font-size: 18px; line-height: 1.6; }
-  li p { margin-top: 6px; font-size: 15px; }
-  @media (max-width: 960px) {
-    .profile { grid-template-columns: 1fr; grid-template-areas: 'bio' 'next' 'journey' 'life'; grid-template-rows: auto; gap: 18px; }
-    .next { display: grid; grid-template-columns: 32% 1fr; }
-    .next img { height: 100%; }
-  }
+  h3 { font-size: 17px; line-height: 1.6; }
+  p { margin-top: 5px; color: var(--muted); font-size: 15px; }
+  li div > a { font-size: 14px; }
   @media (max-width: 680px) {
-    section, .life, .next div { padding: 21px; }
-    .next { display: block; }
-    .next img { height: auto; }
+    .profile { padding: 22px 20px; }
+    dl { gap: 10px 16px; }
+    dl, p { font-size: 14px; }
     h2 { font-size: 20px; }
-    h3 { font-size: 17px; }
-    p, li p { font-size: 14.5px; }
-    .contact { gap: 8px; }
-    .contact a { font-size: 13px; padding: 7px 10px; }
-    li { padding-left: 17px; }
+    h3 { font-size: 16px; }
+    .contact { gap: 7px; }
+    .contact a { padding: 6px 9px; font-size: 13px; }
+    li { display: block; position: relative; margin-left: 5px; padding-left: 19px; border-left: 1px solid var(--border); }
+    li:last-child { border-color: transparent; }
+    li div { position: static; padding: 4px 0 22px; border: 0; }
+    time { font-size: 13px; }
   }
 </style>

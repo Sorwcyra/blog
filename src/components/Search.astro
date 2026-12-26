@@ -13,12 +13,12 @@ const entries = getAll();
     <button aria-label="关闭搜索"><Icon name="close" size={22}/></button>
   </form>
   <div class="results">
-    <a href={`${base}/about/`} data-key="关于我 汪晨阳 sorwcyra 个人介绍 联系 重庆 竞赛 论文 经历 毕业设计 h5">
-      <span>关于</span>汪晨阳 · 经历与下一步
+    <a href={`${base}/about/`} data-key="关于 汪晨阳 sorwcyra 个人简介 联系 重庆 竞赛 论文 经历 历程 蓝桥杯 icpc ccpc">
+      <span>关于</span>汪晨阳 · 个人简介与历程
     </a>
     {projects.map(project => (
-      <a href={`${base}/projects/#${project.id}`} data-key={[project.id, project.title, project.category, project.summary, ...project.tags].join(' ').toLowerCase()}>
-        <span>项目</span>{project.title} · {project.category}
+      <a href={`${base}/projects/#${project.id}`} data-key={[project.id, project.title, project.category, project.status, project.summary, ...project.tags].join(' ').toLowerCase()}>
+        <span>项目</span>{project.title} · {project.status || project.category}
       </a>
     ))}
     {entries.map(entry => (

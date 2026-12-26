@@ -26,16 +26,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   <section class="panel notes">
     <div class="heading">
-      <h2><Icon name="folder" size={21}/>精选项目</h2>
+      <h2><Icon name="folder" size={21}/>项目</h2>
       <a href={`${base}/projects/`}>全部 <Icon name="right" size={16}/></a>
     </div>
-    {projects.slice(0, 3).map(project => (
+    {projects.map(project => (
       <a class="project" href={`${base}/projects/#${project.id}`}>
         <img src={project.cover} width="76" height="54" alt="" loading="lazy" />
-        <div>{project.title}<small>{project.category}</small></div>
+        <div>{project.title}<small>{project.category}{project.status && ` · ${project.status}`}</small></div>
       </a>
     ))}
-    <a class="next" href={`${base}/about/#next`}>接下来 · H5 游戏生成与自动修复 <Icon name="right" size={15}/></a>
   </section>
 
   <section class="panel notes">
@@ -86,7 +85,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .project { display: flex; align-items: center; gap: 14px; margin-top: 16px; font-size: 15px; font-weight: 600; }
   .project img { object-fit: cover; border-radius: 10px; }
   small { display: block; color: var(--dim); font-weight: 400; }
-  .next { display: block; font-size: 13px; color: var(--accent); margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
   .note { display: block; font-size: 14px; line-height: 1.6; padding: 14px 0; }
   .note + .note { border-top: 1px solid var(--border); }
   .note:last-child { padding-bottom: 0; }
